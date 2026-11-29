@@ -5,7 +5,8 @@
  * First deployment:
  * 1) Create a Google Sheet and set its ID as the SPREADSHEET_ID Script Property.
  * 2) Paste this file into Apps Script as Code.gs.
- * 3) Run setupApp("YOUR-STRONG-ADMIN-PASSWORD") once from the editor.
+ * 3) Set INITIAL_ADMIN_PASSWORD in Script Properties and run initializeSystem()
+ *    once from the editor. The temporary password property is removed on success.
  * 4) Deploy as Web App, Execute as: Me. Restrict access to your organization
  *    where possible. The first admin username is "admin".
  *
@@ -51,11 +52,8 @@ function json_(obj) {
 function route_(p) {
   try {
     const action = String(p.action || '');
-    if (action === 'setupStatus') return {ok:true, initialized: isInitialized_()};
-    if (action === 'setup') {
-      if (isInitialized_()) throw new Error('ระบบตั้งค่าแล้ว ให้อัปเดตโครงสร้างจาก Apps Script editor');
-      return setupApp(String(p.adminPassword || ''));
-    }
+    if (action === 'setupStatus') return setupStatus_();
+    if (action === 'setup') throw new Error('การตั้งค่าระบบต้องเรียก initializeSystem() จาก Apps Script editor');
     if (action === 'login') return login_(p.username, p.password);
     if (action === 'logout') return logout_(p.token);
     if (action === 'health') return {ok:true, timestamp:new Date().toISOString(), version:API_VERSION};
@@ -90,7 +88,7 @@ function spreadsheetId_() {
 function ss_() { return SpreadsheetApp.openById(spreadsheetId_()); }
 function spreadsheetUrl_(user) {
   if (user.role !== 'admin') throw new Error('คุณไม่มีสิทธิ์เปิด Google Sheets');
-  return {ok:true,url:'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(spreadsheetId_()) + '/edit?gid=0#gid=0'};
+  return {ok:true,url:'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(spreadsheetId_()) + '/edit'};
 }
 function sheet_(name) {
   const s = ss_().getSheetByName(name);
@@ -98,11 +96,23 @@ function sheet_(name) {
   return s;
 }
 function isInitialized_() {
-  try { return !!ss_().getSheetByName('Users') && sheet_('Users').getLastRow() > 1; } catch(e) { return false; }
+  const users = ss_().getSheetByName('Users');
+  return !!users && users.getLastRow() > 1;
+}
+function setupStatus_() {
+  const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) {
+    return {ok:true,configured:false,initialized:false};
+  }
+  return {ok:true,configured:true,initialized:isInitialized_()};
 }
 function initializeSystem() {
-  // Replace the placeholder with a strong password, run once, then remove the password and this helper.
-  setupApp('REPLACE_WITH_A_STRONG_PASSWORD_12_CHARS_MIN');
+  const properties = PropertiesService.getScriptProperties();
+  const adminPassword = properties.getProperty('INITIAL_ADMIN_PASSWORD');
+  if (!adminPassword) throw new Error('กำหนด INITIAL_ADMIN_PASSWORD ใน Script Properties ก่อนเรียก initializeSystem()');
+  const result = setupApp(adminPassword);
+  properties.deleteProperty('INITIAL_ADMIN_PASSWORD');
+  return result;
 }
 function setupApp(adminPassword) {
   if (adminPassword.length < 12) throw new Error('รหัสผ่านผู้ดูแลระบบต้องมีอย่างน้อย 12 ตัวอักษร');

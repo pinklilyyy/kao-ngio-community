@@ -10,8 +10,8 @@
 1. Open the Google Spreadsheet linked in the app sidebar using an organization-controlled Google account with edit access.
 2. In Apps Script project settings, add a Script property named `SPREADSHEET_ID` and set its value to the ID from the sheet URL (`/spreadsheets/d/THIS_IS_THE_ID/edit`). Keep the ID out of source files and GitHub.
 3. Paste `Code.gs` into the Apps Script project and save.
-4. For a new spreadsheet, temporarily replace the password string inside `initializeSystem()` with a strong password (at least 12 characters) and run it once. Restore the placeholder immediately after setup. Initial username: `admin`.
-5. When updating an existing spreadsheet, use the existing administrator password in the `setupApp(...)` call inside `initializeSystem()` only temporarily, run it to apply the schema update, then restore the placeholder and save. For an existing `BasicProfiles` sheet with the previous header, setup appends `fatherCitizenId` and `motherCitizenId` without deleting or moving existing data. The old `parentCitizenId` value is retained and is never guessed as the father's or mother's ID.
+4. Add a temporary Script Property named `INITIAL_ADMIN_PASSWORD` with a unique value of at least 12 characters, then run `initializeSystem()` once from the Apps Script editor. The helper removes the property after successful setup. On a new spreadsheet, this creates the initial `admin` account with that password. Never put the password in source code or share it in chat.
+5. To apply a schema update to an existing spreadsheet, set a temporary `INITIAL_ADMIN_PASSWORD` value and run `initializeSystem()`; existing user accounts and passwords are not replaced. For an existing `BasicProfiles` sheet with the previous header, setup appends `fatherCitizenId` and `motherCitizenId` without deleting or moving existing data. The old `parentCitizenId` value is retained and is never guessed as the father's or mother's ID.
 
 ## 2. Deploy backend
 1. Apps Script → Deploy → New deployment → Web app.

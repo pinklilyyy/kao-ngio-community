@@ -17,7 +17,7 @@
 1. Apps Script → Deploy → New deployment → Web app.
 2. Execute as: **Me**.
 3. Who has access: choose the narrowest option that permits the GitHub Pages frontend to reach the web app. Data actions require an app login; never remove the backend session checks or make the spreadsheet itself public.
-4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. Run setup first only when a schema change requires it; the map markers do not add spreadsheet columns.
+4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. The NCD dashboard requires API `version: "2.0"` from `stats`; no spreadsheet schema change or setup rerun is needed. Run setup only when a schema change requires it.
 5. Confirm `API_URL` in `index.html` points to this deployment's `/exec` URL. Update it if you created a new Apps Script project or deployment.
 6. Test login and save using a non-sensitive test record first.
 
@@ -38,7 +38,7 @@
 - Members: normalized member index linked to household ID; member details are also included in household payload.
 - BasicProfiles: separate personal-information survey records. Citizen IDs, including the separate father and mother IDs, are stored as text to preserve leading zeroes; search results mask the person's ID and full details are loaded only when opening a record. All fields are optional, but at least one field must contain a value to save. Existing `parentCitizenId` data remains untouched until its owner is confirmed.
 - Household map: uses Leaflet with OpenStreetMap tiles, centered on Tambon Kao Ngio, Phon District, Khon Kaen Province. Geocoded households appear as map markers; completed surveys use a house sticker with icons for recorded chronic conditions. Disease categories are returned only for completed records and rendered in the browser. Opening a location in Google Maps sends that household's GPS coordinates to Google.
-- NCD and behavior dashboard: aggregates answers for members aged 15 and older. Blank responses are shown separately from “no”; charts are descriptive summaries, not diagnoses.
+- NCD and behavior dashboard: the authenticated `stats` API aggregates saved household survey member entries aged 15 and older. Blank responses are shown separately from “no”; charts are descriptive summaries, not diagnoses. The response includes `version: "2.0"`; the frontend displays analytics only when this version and the analytics data are present.
 - AuditLogs: login, create, update, delete and password-change events.
 
 ## 6. Important limitations / production hardening

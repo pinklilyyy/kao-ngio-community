@@ -210,6 +210,25 @@ tbody tr:hover{background:#f2faf6}
 #appView .side-brand .side-logo{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:cover;border:2px solid #fff;border-radius:50%;background:#fff}
 #appView .nav-btn.sheets-link{text-decoration:none}
 @media(max-width:760px){#appView .side-brand{padding-right:1px;padding-left:1px}#appView .side-brand .side-logo{width:48px;height:48px;flex-basis:48px}}
+.check input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:2px 0 0;accent-color:var(--teal)}
+.check span{min-width:0;overflow-wrap:anywhere}
+.pill.is-offline{background:#fff0ee;color:#b2473f}
+@media(max-width:760px){
+ .topbar{align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+ .topbar h1{font-size:clamp(16px,4.5vw,19px);line-height:1.3;overflow-wrap:anywhere}
+ .top-actions{width:100%;justify-content:space-between;gap:8px}
+ .top-actions .pill{display:inline-flex;align-items:center;padding:6px 9px;font-size:10px;white-space:nowrap}
+ .top-actions .btn{padding:7px 9px;font-size:11px;white-space:nowrap}
+ .analytics-stats{gap:8px}
+ .analytics-stats .stat{gap:8px;padding:11px}
+ .analytics-stats .stat-ico{width:36px;height:36px;flex:0 0 36px;font-size:18px}
+ .analytics-stats .stat-content{min-width:0}
+ .analytics-stats .stat-label{font-size:9px;letter-spacing:.3px;overflow-wrap:anywhere}
+ .analytics-stats .stat-description{font-size:10px;line-height:1.4}
+ .analytics-chart{height:280px}
+ .check{align-items:flex-start;padding:9px;font-size:12px;line-height:1.45}
+}
+@media(max-width:420px){.analytics-stats{grid-template-columns:1fr}.analytics-note{padding:10px 12px;font-size:11px}.analytics-chart{height:300px}}
 </style></head>
 <body>
 <div id="loginView" class="login-wrap landing-page">
@@ -265,7 +284,7 @@ tbody tr:hover{background:#f2faf6}
 <button class="nav-btn admin-only" data-page="users" onclick="showPage('users')"><span class="ico">👥</span><span class="nav-text">จัดการผู้ใช้งาน</span></button>
 <div class="side-bottom"><button class="nav-btn" onclick="showPage('settings')"><span class="ico">⚙️</span><span class="nav-text">ตั้งค่าบัญชี</span></button><button class="nav-btn" onclick="logout()"><span class="ico">🚪</span><span class="nav-text">ออกจากระบบ</span></button><div class="profile"><div class="avatar" id="avatar">U</div><div><b id="profileName" style="font-size:12px">User</b><small id="profileRole">STAFF</small></div></div></div></aside>
 <main class="main">
-<header class="topbar"><div><div class="crumb">KAO NGIO COMMUNITY HEALTH / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">ภาพรวมระบบ</h1></div><div class="top-actions"><span class="pill" id="syncPill">● เชื่อมต่อระบบ</span><button id="headerAddButton" class="btn btn-primary" onclick="newSurvey()">＋ เพิ่มแบบสำรวจ</button></div></header>
+<header class="topbar"><div><div class="crumb">KAO NGIO COMMUNITY HEALTH / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">ภาพรวมระบบ</h1></div><div class="top-actions"><span class="pill" id="syncPill" role="status" aria-live="polite">● รอเชื่อมต่อระบบ</span><button id="headerAddButton" class="btn btn-primary" onclick="newSurvey()">＋ เพิ่มแบบสำรวจ</button></div></header>
 <section id="page-dashboard" class="page">
 <div class="hero"><span class="hero-sticker"><span>✦</span> สุขภาพดี เริ่มที่ชุมชน</span><div class="eyebrow">KAO NGIO COMMUNITY HEALTH · OVERVIEW</div><h2>ข้อมูลที่ดี สร้างชุมชนที่สุขภาพดีขึ้น</h2><p>ติดตามสถานการณ์ข้อมูลครัวเรือนและสุขภาพรายบุคคล พร้อมสนับสนุนการทำงานของเจ้าหน้าที่สาธารณสุข</p><button class="btn btn-primary" onclick="newSurvey()">เริ่มบันทึกข้อมูลใหม่ →</button></div>
 <div class="stats"><div class="card stat"><div class="stat-ico"><span>🏠</span></div><div class="stat-content"><span class="stat-label">COMMUNITY</span><strong id="statHouseholds">—</strong><span class="stat-description">ครัวเรือนทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>👨‍👩‍👧</span></div><div class="stat-content"><span class="stat-label">MEMBERS</span><strong id="statMembers">—</strong><span class="stat-description">สมาชิกทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>✅</span></div><div class="stat-content"><span class="stat-label">COMPLETED</span><strong id="statCompleted">—</strong><span class="stat-description">สำรวจเสร็จสมบูรณ์</span></div></div><div class="card stat"><div class="stat-ico"><span>📋</span></div><div class="stat-content"><span class="stat-label">IN PROGRESS</span><strong id="statDraft">—</strong><span class="stat-description">ร่าง / รอดำเนินการ</span></div></div></div>
@@ -328,6 +347,7 @@ tbody tr:hover{background:#f2faf6}
 </main></div><div id="toast" class="toast hidden"></div>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycby8DpQQF8W8WZIVIhW7sUKhb8vuVzJQ-mipvHmW_3CM7FL8MtfmEolUs-VtEcQrB-Y9/exec';
+const API_VERSION = '2.0';
 let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, mapInitialized=false, mapHasFitHouseholds=false, mapZoom=13, householdLeafletMap=null, householdMarkerLayer=null, mapTarget={center:[15.8,102.6],title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
 const sections=[
  {id:'s1',title:'1. ข้อมูลครัวเรือน',sub:'ประเภทและลักษณะครัวเรือน',html:`
@@ -398,7 +418,8 @@ const sections=[
 function field(label,id,type='text',placeholder='',full=false){return `<div class="field ${full?'full':''}"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==='number'?'min="0"':''}></div>`}
 function selectField(label,id,opts){return `<div class="field"><label>${label}</label><select id="${id}"><option value="">เลือกข้อมูล</option>${opts.map(x=>`<option>${x}</option>`).join('')}</select></div>`}
 function checkField(label,id,opts){return `<div class="field full"><label>${label}</label><div class="check-grid">${opts.map(x=>`<label class="check"><input type="checkbox" name="${id}" value="${x}"><span>${x}</span></label>`).join('')}</div></div>`}
-async function api(action,data={}){if(!API_URL||API_URL.includes('PASTE_'))throw Error('กรุณากำหนด URL ของ Google Apps Script ในไฟล์ HTML ก่อน');const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})});return await res.json()}
+function setConnectionStatus(connected){const pill=document.getElementById('syncPill');if(!pill)return;pill.textContent=connected?'● เชื่อมต่อระบบ':'● เชื่อมต่อไม่ได้';pill.classList.toggle('is-offline',!connected)}
+async function api(action,data={}){try{if(!API_URL||API_URL.includes('PASTE_'))throw Error('กรุณากำหนด URL ของ Google Apps Script ในไฟล์ HTML ก่อน');const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})});if(!res.ok)throw Error(`API ตอบกลับสถานะ ${res.status}`);const result=await res.json();if(!result||typeof result!=='object')throw Error('API ส่งข้อมูลกลับมาไม่ถูกต้อง');setConnectionStatus(true);return result}catch(e){setConnectionStatus(false);throw e}}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
 function showPublicPage(page){const pages={home:'publicHome',about:'publicAbout',staffLogin:'publicStaffLogin'};Object.values(pages).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(pages[page]).classList.remove('hidden');if(page==='staffLogin')document.getElementById('loginError').textContent='';window.scrollTo(0,0)}
 async function login(){const b=document.getElementById('loginBtn');b.disabled=true;b.textContent='กำลังตรวจสอบ...';try{const r=await api('login',{username:loginUser.value,password:loginPass.value});if(!r.ok)throw Error(r.error);token=r.token;currentUser=r.user;sessionStorage.setItem('chi_token',token);sessionStorage.setItem('chi_user',JSON.stringify(currentUser));enterApp()}catch(e){loginError.textContent=e.message}finally{b.disabled=false;b.textContent='เข้าสู่ระบบ →'}}
@@ -417,12 +438,21 @@ async function loadStats(){
   recentList.innerHTML=r.recent.length?r.recent.map(x=>`<div class="user-row"><span>${x.action} · ${x.recordType}<br><small class="muted">${x.actor}</small></span><small class="muted">${new Date(x.timestamp).toLocaleString('th-TH')}</small></div>`).join(''):'ยังไม่มีกิจกรรม';
   if(chart)chart.destroy();
   chart=new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:['เสร็จสมบูรณ์','รอดำเนินการ'],datasets:[{data:[r.stats.completed,r.stats.draft],backgroundColor:['#218c82','#e6b56f'],borderWidth:0,hoverOffset:5}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},usePointStyle:true,padding:20}}},cutout:'72%'}});
-  if(r.analytics)renderHealthAnalytics(r.analytics,r.skippedSurveyRecords||0);
-  else showAnalyticsMessage('ยังไม่มีข้อมูลวิเคราะห์จาก API กรุณาอัปเดตและ deploy Code.gs เวอร์ชันใหม่');
+  if(r.version===API_VERSION&&r.analytics)renderHealthAnalytics(r.analytics,r.skippedSurveyRecords||0);
+  else clearHealthAnalytics('API เวอร์ชัน 2.0 ยังไม่พร้อม กรุณา deploy Code.gs เวอร์ชัน 2.0');
  }catch(e){
-  showAnalyticsMessage(e.message);
+  clearHealthAnalytics(e.message);
   if(e.message.includes('เซสชัน'))logout();else toast(e.message);
  }
+}
+function clearHealthAnalytics(message){
+ document.getElementById('analyticsAdultMembers').textContent='—';
+ document.getElementById('analyticsDiabetesResponded').textContent='—';
+ document.getElementById('analyticsBpResponded').textContent='—';
+ document.getElementById('analyticsCancerReported').textContent='—';
+ if(analyticsNcdChart){analyticsNcdChart.destroy();analyticsNcdChart=null}
+ if(analyticsBehaviorChart){analyticsBehaviorChart.destroy();analyticsBehaviorChart=null}
+ showAnalyticsMessage(message);
 }
 function showAnalyticsMessage(message){
  const note=document.getElementById('analyticsNotice');

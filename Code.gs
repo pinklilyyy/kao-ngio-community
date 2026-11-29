@@ -17,6 +17,7 @@
  */
 
 const SESSION_TTL_SECONDS = 21600;
+const API_VERSION = '2.0';
 const TABLES = {
   Users: ['id','username','displayName','role','passwordHash','active','createdAt','updatedAt'],
   Households: ['id','householdCode','collector','status','latitude','longitude','updatedBy','createdAt','updatedAt','payload'],
@@ -32,7 +33,7 @@ function doGet(e) {
     return ContentService.createTextOutput(p.callback + '(' + JSON.stringify(result) + ');')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
-  return ContentService.createTextOutput(JSON.stringify({ok:true, service:'KAO NGIO COMMUNITY HEALTH API', version:'1.0'}))
+  return ContentService.createTextOutput(JSON.stringify({ok:true, service:'KAO NGIO COMMUNITY HEALTH API', version:API_VERSION}))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -57,7 +58,7 @@ function route_(p) {
     }
     if (action === 'login') return login_(p.username, p.password);
     if (action === 'logout') return logout_(p.token);
-    if (action === 'health') return {ok:true, timestamp:new Date().toISOString()};
+    if (action === 'health') return {ok:true, timestamp:new Date().toISOString(), version:API_VERSION};
     const user = requireSession_(p.token);
     switch (action) {
       case 'stats': return stats_(user);
@@ -383,7 +384,7 @@ function stats_(user) {
     } catch(e) { skippedSurveyRecords++; }
   });
   const logs=rows_('AuditLogs').slice(-8).reverse().map(x=>({actor:x.actor,action:x.action,recordType:x.recordType,timestamp:x.timestamp}));
-  return {ok:true,stats:{households:hh.length,members:memberCount,completed:completed,draft:draft},analytics:analytics,skippedSurveyRecords:skippedSurveyRecords,recent:logs};
+  return {ok:true,version:API_VERSION,stats:{households:hh.length,members:memberCount,completed:completed,draft:draft},analytics:analytics,skippedSurveyRecords:skippedSurveyRecords,recent:logs};
 }
 function addHealthAnalytics_(analytics, member) {
   if (!member || typeof member !== 'object' || !(Number(member.age) >= 15)) return;

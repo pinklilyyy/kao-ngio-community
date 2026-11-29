@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087c73"><meta name="description" content="เว็บไซต์โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว และระบบสำรวจสุขภาพชุมชน"><title>รพ.สต.เก่างิ้ว | KAO NGIO COMMUNITY HEALTH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#172b3a;--navy2:#203d50;--orange:#f28c28;--orange2:#ffb45d;--teal:#159b83;--ink:#243746;--muted:#718096;--line:#e6ebf0;--bg:#f4f6f9;--white:#fff;--shadow:0 12px 34px rgba(23,43,58,.08);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;background:var(--navy)}.login-art{padding:7vw;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#31566c 0,transparent 38%),linear-gradient(145deg,#172b3a,#10202c)}
+.login-art:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff20;border-radius:50%;right:-100px;bottom:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--orange2),var(--orange));display:grid;place-items:center;color:#fff;font-size:27px;box-shadow:0 12px 30px #f28c2855}.eyebrow{letter-spacing:2.5px;text-transform:uppercase;font-size:11px;color:#ffc17c;font-weight:600}.login-art h1{font-size:clamp(38px,5vw,68px);line-height:1.12;margin:20px 0;font-weight:600}.login-art p{color:#c2d0d9;max-width:480px;line-height:1.9}.art-foot{font-size:12px;color:#9db0bd}.login-panel{background:#fff;border-radius:32px 0 0 32px;display:flex;align-items:center;justify-content:center;padding:40px}.login-box{width:min(420px,100%)}.login-box h2{font-size:30px;margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:500;color:#536575}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ec;background:#fbfcfd;border-radius:11px;padding:12px 13px;outline:none;color:var(--ink);transition:.2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f28c281a}.btn{padding:11px 17px;border-radius:11px;font-weight:500;transition:.2s}.btn-primary{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 7px 18px #f28c2833}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px #f28c2844}.btn-dark{background:var(--navy);color:#fff}.btn-soft{background:#fff1e2;color:#b96512}.btn-line{border:1px solid var(--line);background:#fff;color:var(--ink)}.btn-danger{background:#fff0f0;color:#c43b3b}.btn-block{width:100%}.small{font-size:12px}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);padding:24px 16px;color:#fff;z-index:10;display:flex;flex-direction:column}.side-brand{display:flex;align-items:center;gap:12px;padding:0 9px 28px}.side-brand .brand-mark{width:42px;height:42px;border-radius:13px;font-size:20px}.side-brand strong{display:block;font-size:15px;line-height:1.25}.side-brand span{font-size:10px;color:#9db0bd;letter-spacing:1px}.nav-label{font-size:10px;color:#7891a1;letter-spacing:1.6px;padding:13px 12px 8px}.nav-btn{width:100%;display:flex;gap:12px;align-items:center;color:#b9c8d1;background:transparent;padding:12px;border-radius:11px;text-align:left;margin:2px 0;font-size:13px}.nav-btn .ico{width:20px;text-align:center;font-size:17px}.nav-btn:hover,.nav-btn.active{background:#ffffff14;color:#fff}.nav-btn.active{box-shadow:inset 3px 0 var(--orange)}.side-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding-top:16px}.profile{display:flex;align-items:center;gap:10px;padding:10px}.avatar{width:36px;height:36px;border-radius:12px;background:#f28c2830;color:#ffbd77;display:grid;place-items:center;font-weight:600}.profile small{display:block;color:#91a6b4;font-size:10px}.main{margin-left:252px;padding:28px 34px 50px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.crumb{font-size:12px;color:var(--muted)}.topbar h1{font-size:25px;margin:4px 0 0;color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.pill{padding:7px 11px;border-radius:30px;background:#e7f5f1;color:#16856f;font-size:11px}.card{background:#fff;border:1px solid #edf0f3;border-radius:var(--radius);box-shadow:var(--shadow);padding:21px}.hero{background:linear-gradient(115deg,#203d50,#172b3a 70%);border-radius:22px;padding:27px 30px;color:#fff;position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid #ffffff20;right:6%;top:-130px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.hero .eyebrow{color:#ffbd77}.hero h2{font-size:25px;margin:9px 0}.hero p{color:#c0d0d9;font-size:13px;margin:0;max-width:600px}.hero .btn{margin-top:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}.stat{display:flex;align-items:center;gap:14px}.stat-ico{width:46px;height:46px;border-radius:14px;background:#fff1e2;color:#e77d19;display:grid;place-items:center;font-size:21px}.stat strong{font-size:25px;color:var(--navy);display:block;line-height:1.2}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{margin:0;color:var(--navy);font-size:16px}.section-head p{margin:3px 0 0;font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.chart-wrap{height:260px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#718096;font-weight:500;background:#f8fafb;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:13px 12px;border-bottom:1px solid #eff2f5}tr:last-child td{border-bottom:0}.status{font-size:10px;padding:5px 9px;border-radius:20px;background:#fff3e5;color:#bd6a15}.status.done{background:#e7f5ef;color:#16856f}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:220px;outline:none}.form-card{padding:0;overflow:hidden}.form-tabs{display:flex;gap:4px;overflow:auto;padding:12px;background:#f7f9fb;border-bottom:1px solid var(--line)}.tab{padding:10px 13px;border-radius:9px;background:transparent;color:#647789;white-space:nowrap;font-size:12px}.tab.active{background:#fff;color:#c56c16;box-shadow:0 2px 8px #172b3a12}.form-body{padding:24px}.form-section{display:none}.form-section.active{display:block}.form-section h3{margin:0 0 4px;color:var(--navy)}.form-section>p{font-size:12px;color:var(--muted);margin:0 0 20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.form-grid .full{grid-column:1/-1}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:9px;align-items:flex-start;background:#f8fafb;border:1px solid #edf1f4;border-radius:10px;padding:10px;font-size:12px}.check input{accent-color:var(--orange);margin-top:3px}.form-footer{display:flex;justify-content:space-between;gap:10px;padding:16px 24px;border-top:1px solid var(--line);background:#fbfcfd}.member-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;background:#fcfdfe}.member-card h4{color:var(--navy);margin:18px 0 8px;font-size:14px}.member-head{display:flex;justify-content:space-between;align-items:center}.member-head strong{font-size:13px;color:var(--navy)}.notice{padding:12px 14px;border-radius:10px;background:#fff7e9;color:#9b5b13;font-size:12px;line-height:1.7;margin:14px 0}.toast{position:fixed;right:25px;bottom:25px;background:#172b3a;color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:99;font-size:13px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}.map-box{height:300px;border-radius:14px;background:linear-gradient(135deg,#eaf3ef,#f5f7f8);display:grid;place-items:center;color:#617b73;text-align:center;padding:20px}.user-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1050px){.sidebar{width:215px}.main{margin-left:215px;padding:24px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.login-wrap{grid-template-columns:1fr}.login-art{display:none}.login-panel{min-height:100vh;border-radius:0;padding:25px}.sidebar{width:66px;padding:18px 8px}.side-brand{padding:0 4px 25px}.side-brand div:last-child,.nav-label,.nav-btn .nav-text,.profile>div:last-child,.side-bottom .nav-text{display:none}.nav-btn{justify-content:center;padding:13px 5px}.nav-btn .ico{font-size:19px}.main{margin-left:66px;padding:18px 13px}.topbar h1{font-size:19px}.top-actions .pill{display:none}.hero{padding:22px}.hero h2{font-size:21px}.stats{gap:9px}.card{padding:15px}.grid2{grid-template-columns:1fr}.form-body{padding:16px}.form-grid{grid-template-columns:1fr}.check-grid{grid-template-columns:1fr}.form-tabs{padding:8px}.tab{font-size:11px;padding:9px}.form-footer{padding:13px}.search{min-width:100%}.toolbar{width:100%}.toolbar .btn{flex:1}}
+<style>
+:root{--navy:#124f4a;--navy2:#176b63;--orange:#e89a52;--orange2:#f6c77e;--teal:#168c82;--ink:#23403d;--muted:#708781;--line:#dcebe6;--bg:#f3f8f6;--shadow:0 12px 34px rgba(20,87,77,.1)}
+body{background:linear-gradient(145deg,#f6faf8,#eff7f4);color:var(--ink)}
+.login-wrap{background:#104c47}
+.login-art{background:radial-gradient(circle at 20% 20%,#2d8e80 0,transparent 40%),linear-gradient(145deg,#125650,#0d403d)}
+.brand-mark{background:linear-gradient(135deg,#62c7b1,#168c82);box-shadow:0 12px 30px #168c8240}
+.eyebrow{color:#d6e4f4}
+.login-art .eyebrow,.hero .eyebrow{color:#d6e5f6}
+.login-art p{color:#d2deed}
+.art-foot,.side-brand span{color:#a9bfdc}
+.field label{color:#566a86}
+.field input,.field select,.field textarea{border-color:#dce4ef;background:#fbfcfe}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#5c8bbd;box-shadow:0 0 0 3px #5c8bbd24}
+.btn-primary{background:linear-gradient(135deg,#2caa98,#117c73);box-shadow:0 7px 18px #168c8230}
+.btn-primary:hover{box-shadow:0 10px 22px #168c8240}
+.btn-soft{background:#e5f5ef;color:#18766d}
+.btn-line{border-color:var(--line)}
+.sidebar{background:linear-gradient(180deg,#124f4a,#103f3b)}
+.nav-label{color:#91b8af}
+.nav-btn{color:#c3d9d4}
+.nav-btn.active{box-shadow:inset 3px 0 #72d0b8}
+.avatar{background:#64c8b230;color:#9be0ce}
+.profile small{color:#a7ccc3}
+.pill{background:#e2f5ee;color:#177969}
+.card{border-color:#e1e8f1}
+.hero{background:linear-gradient(115deg,#218b7d,#115c56 75%);box-shadow:0 14px 30px #14574d20}
+.hero>*{position:relative;z-index:1}
+.hero:after{border-color:#ffffff30;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.hero-sticker{position:absolute;z-index:2;right:26px;top:23px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #ffffffa8;border-bottom:3px solid #d4eee5;border-radius:999px;background:linear-gradient(145deg,#fff,#edf9f4);color:#17675e;box-shadow:0 7px 0 #0b544c50,0 12px 20px #073f3935;font-size:12px;font-weight:600;transform:rotate(2deg)}
+.hero-sticker span{color:#e89a52;font-size:15px}
+.stats{gap:16px}
+.stat{position:relative;isolation:isolate;overflow:hidden;min-height:116px;padding-left:23px;border:1px solid #ffffffd9;box-shadow:0 5px 0 #174c4010,0 12px 24px rgba(31,83,75,.1),inset 0 1px #ffffffd9;transition:transform .24s ease,box-shadow .24s ease}
+.stat:hover{transform:perspective(900px) translateY(-5px) rotateX(1.5deg);box-shadow:0 8px 0 #174c4010,0 18px 30px rgba(31,83,75,.16),inset 0 1px #ffffffd9}
+.stat:before{content:"";position:absolute;z-index:-1;width:5px;height:70%;left:0;top:15%;border-radius:0 6px 6px 0;background:var(--stat-accent)}
+.stat:after{content:"";position:absolute;z-index:-1;width:138px;height:138px;right:-49px;top:-74px;border-radius:50%;background:#ffffff58}
+.stat:nth-child(1){--stat-accent:#278c73;--sticker-tint:#e0f5ec;--sticker-depth:#afd8c6;background:linear-gradient(145deg,#f5fcf8,#e3f4ea);color:#24634d}
+.stat:nth-child(2){--stat-accent:#27a6a7;--sticker-tint:#dff8f7;--sticker-depth:#a0d4d5;background:linear-gradient(145deg,#f5ffff,#e4f8f8);color:#22636a}
+.stat:nth-child(3){--stat-accent:#659777;--sticker-tint:#e7f2e7;--sticker-depth:#bfd5bd;background:linear-gradient(145deg,#f8fbf6,#e9f2e4);color:#476d52}
+.stat:nth-child(4){--stat-accent:#c99352;--sticker-tint:#fff0dc;--sticker-depth:#edd1a5;background:linear-gradient(145deg,#fffaf1,#f8ecd8);color:#83613a}
+.stat-ico{position:relative;isolation:isolate;display:grid;place-items:center;width:56px;height:56px;flex:none;border:1px solid #ffffffd9;border-radius:18px;background:linear-gradient(145deg,#fff,var(--sticker-tint));color:inherit;box-shadow:0 5px 0 var(--sticker-depth),0 12px 18px #174c4020,inset 0 1px #fff;transform:perspective(400px) rotateX(7deg) rotate(-4deg);transition:transform .22s ease,box-shadow .22s ease}
+.stat-ico:before{content:"";position:absolute;inset:1px 2px 52%;z-index:0;border-radius:16px;background:linear-gradient(180deg,#ffffffd9,#ffffff00)}
+.stat-ico:after{content:"";position:absolute;z-index:2;top:-4px;right:-4px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:var(--stat-accent);box-shadow:0 2px 4px #174c4030}
+.stat-ico span{position:relative;z-index:1;display:block;font-size:27px;line-height:1;filter:drop-shadow(0 2px 1px #174c4030)}
+.stat:hover .stat-ico{transform:perspective(400px) translateY(-2px) rotateX(12deg) rotate(-2deg);box-shadow:0 7px 0 var(--sticker-depth),0 15px 20px #174c4028,inset 0 1px #fff}
+.stat-content{position:relative;z-index:1;min-width:0}
+.stat-label{display:table;width:max-content;margin-bottom:4px;padding:3px 8px;border:1px solid #ffffffc9;border-radius:999px;background:#ffffff9c;font-size:9px!important;letter-spacing:.55px;font-weight:600;line-height:1.35;color:inherit!important;opacity:.82}
+.stat strong{display:block;color:inherit;font-size:27px;line-height:1.1}
+.stat .stat-description{display:block;margin-top:3px;color:inherit;font-size:11px;opacity:.82}
+.section-head h3,.form-section h3,.member-card h4{color:var(--navy)}
+th{color:#55736e;background:#edf6f2}
+.status{background:#fff1dc;color:#9a641d}
+.status.done{background:#def5eb;color:#187969}
+.tab.active{color:#147a70;box-shadow:0 2px 8px #124f4a14}
+.check input{accent-color:var(--teal)}
+.check{background:#f6fbf9;border-color:#e4efeb}
+.form-tabs{background:#f2f8f5}
+.form-footer{background:#f8fbf9}
+.map-box{background:linear-gradient(135deg,#e1f3eb,#f3f8f6);color:#42736a}
+.toast{background:#124f4a}
+:root{--accent-gradient:linear-gradient(110deg,#70cbb0,#218c82,#4d9eae)}
+body{background:radial-gradient(ellipse at 8% 12%,#e9f7f1 0,transparent 30%),radial-gradient(ellipse at 90% 15%,#e9f4f8 0,transparent 32%),linear-gradient(145deg,#fbfdfc,#f3f8f6);background-attachment:fixed}
+.sidebar{position:fixed;isolation:isolate;background:linear-gradient(180deg,#124f4a,#103f3b)}
+.sidebar:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#85d7bd,#258c82,#4c9aab);pointer-events:none}
+.nav-btn{position:relative}
+.nav-btn.active:before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:4px;border-radius:4px;background:linear-gradient(180deg,#80d4b8,#42a99a)}
+.nav-btn .ico{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #ffffffd9;border-radius:12px;background:linear-gradient(145deg,#fff,#e7f2ff);box-shadow:0 4px 0 #92aec722,0 7px 12px #071f352c,inset 0 1px #fff;font-size:19px;text-align:center;transform:perspective(300px) rotateX(5deg) rotate(-3deg);transition:transform .2s ease,box-shadow .2s ease}
+.nav-btn[data-page="dashboard"] .ico{background:linear-gradient(145deg,#fff,#ffe6ec);box-shadow:0 4px 0 #d9aab422,0 7px 12px #071f352c,inset 0 1px #fff}
+.nav-btn[data-page="households"] .ico{background:linear-gradient(145deg,#fff,#e4f8ef)}
+.nav-btn[data-page="basicProfiles"] .ico{background:linear-gradient(145deg,#fff,#e2f4f4);box-shadow:0 4px 0 #91c9c222,0 7px 12px #071f352c,inset 0 1px #fff}
+.nav-btn[data-page="analytics"] .ico{background:linear-gradient(145deg,#fff,#e4f2ee);box-shadow:0 4px 0 #91c9c222,0 7px 12px #071f352c,inset 0 1px #fff}
+.nav-btn[data-page="survey"] .ico{background:linear-gradient(145deg,#fff,#fff0df)}
+.nav-btn[data-page="map"] .ico{background:linear-gradient(145deg,#fff,#e5f4ff)}
+.nav-btn[data-page="reports"] .ico{background:linear-gradient(145deg,#fff,#e9e9ff)}
+.nav-btn[data-page="users"] .ico{background:linear-gradient(145deg,#fff,#f8e9ff)}
+.side-bottom .nav-btn .ico{background:linear-gradient(145deg,#fff,#e5f5ec)}
+.nav-btn:hover .ico,.nav-btn.active .ico{transform:perspective(300px) translateY(-2px) rotateX(10deg) rotate(0);box-shadow:0 6px 0 #92aec733,0 10px 15px #071f3540,inset 0 1px #fff}
+.brand-mark{background:linear-gradient(135deg,#6bd0b5,#238d83);box-shadow:0 6px 0 #0b544c50,0 13px 24px #072f3740,inset 0 1px #ffffff90}
+.btn-primary{background:linear-gradient(125deg,#36aa91,#167d76);box-shadow:0 5px 0 #176a6240,0 10px 20px #176a6230,inset 0 1px #ffffff60}
+.btn-primary:hover{box-shadow:0 7px 0 #176a6240,0 15px 25px #176a6240,inset 0 1px #ffffff70}
+.btn-soft{background:linear-gradient(120deg,#e4f6ee,#e8f4f6);color:#39766b;box-shadow:0 3px 8px #46685812}
+.btn-line{background:linear-gradient(135deg,#fff,#f9fbff);box-shadow:0 2px 6px #344b5c0b}
+.card:not(.stat){border:1px solid #dfece7;background:#fff;box-shadow:0 9px 24px rgba(31,83,75,.07)}
+.hero{background:linear-gradient(115deg,#218b7d,#115c56 75%);box-shadow:0 8px 0 #15564d24,0 18px 34px #15564d2b}
+.hero-sticker{border-bottom-color:#d8e6e5;box-shadow:0 5px 0 #213b4d40,0 10px 18px #073f3935}
+.topbar h1{position:relative;display:table;padding-bottom:5px}
+.topbar h1:after{content:"";position:absolute;left:0;bottom:0;width:62px;height:3px;border-radius:4px;background:linear-gradient(90deg,#70cbb0,#218c82)}
+.section-head{padding-bottom:10px;border-bottom:1px solid #dcebe6}
+.section-head h3{position:relative}
+.form-tabs{background:#f1f8f5}
+.tab.active{background:linear-gradient(120deg,#e0f4ec,#e4f2f4);color:#236e64;box-shadow:0 3px 0 #aab9cf30,0 5px 12px #56698b18}
+.form-tabs{gap:6px;padding:12px;background:linear-gradient(110deg,#f0f8f4,#edf6f7);scrollbar-width:none}
+.form-tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:6px 10px 6px 6px;border:1px solid transparent;border-radius:15px;color:#52716a;font-size:11px;font-weight:500;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.tab-sticker{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid #fff;border-radius:11px;background:linear-gradient(145deg,#fff,#e5f3ed);box-shadow:0 3px 0 #84b9a52c,0 6px 10px #315f5018,inset 0 1px #fff;font-size:18px;transform:perspective(240px) rotateX(7deg) rotate(-4deg);transition:transform .18s ease,box-shadow .18s ease}
+.tab:nth-child(6n+2) .tab-sticker{background:linear-gradient(145deg,#fff,#e5f1fb);box-shadow:0 3px 0 #8eafd22c,0 6px 10px #315f5018,inset 0 1px #fff}
+.tab:nth-child(6n+3) .tab-sticker{background:linear-gradient(145deg,#fff,#e8f4e3);box-shadow:0 3px 0 #9cbe852c,0 6px 10px #315f5018,inset 0 1px #fff}
+.tab:nth-child(6n+4) .tab-sticker{background:linear-gradient(145deg,#fff,#f8edda);box-shadow:0 3px 0 #d2b37c2c,0 6px 10px #315f5018,inset 0 1px #fff}
+.tab:nth-child(6n+5) .tab-sticker{background:linear-gradient(145deg,#fff,#e5f5f2);box-shadow:0 3px 0 #82bcb12c,0 6px 10px #315f5018,inset 0 1px #fff}
+.tab:nth-child(6n) .tab-sticker{background:linear-gradient(145deg,#fff,#e9eff8);box-shadow:0 3px 0 #9aaecb2c,0 6px 10px #315f5018,inset 0 1px #fff}
+.tab:hover{background:#ffffffb8;transform:translateY(-1px)}
+.tab.active{border-color:#d7ebe3;background:linear-gradient(125deg,#dff4e9,#e4f3f6);box-shadow:0 4px 0 #a5c9bd38,0 8px 14px #4d81701b;color:#1c746a;transform:translateY(-2px)}
+.tab.active .tab-sticker{transform:perspective(240px) translateY(-1px) rotateX(10deg) rotate(0);box-shadow:0 5px 0 #78b49d45,0 8px 12px #315f5028,inset 0 1px #fff}
+.tab:focus-visible{outline:3px solid #6bbfa9;outline-offset:2px}
+.member-card{border:1px solid #e2eee8;background:linear-gradient(145deg,#fff,#f8fcfa);box-shadow:0 5px 14px #315f5010}
+.member-card:nth-child(5n+1){border-left:4px solid #58ad91}
+.member-card:nth-child(5n+2){border-left:4px solid #63aeb5}
+.member-card:nth-child(5n+3){border-left:4px solid #83b58c}
+.member-card:nth-child(5n+4){border-left:4px solid #d2a266}
+.member-card:nth-child(5n){border-left:4px solid #4d9d91}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#6db9ad;box-shadow:0 0 0 3px #8bd1be30}
+.check{background:linear-gradient(115deg,#f7fcf9,#f2f9fa);border-color:#e1ece8}
+.check input{accent-color:#43ad98}
+th{background:#edf6f2;color:#55736e}
+tbody tr:hover{background:#f2faf6}
+.status{background:#fff2df;color:#94621e}
+.status.done{background:#def5eb;color:#187969}
+.pill{background:#e2f5ee;color:#287466}
+.notice{background:#fff8ea;border-left:4px solid #d7a85e;color:#765c36}
+.map-box{background:linear-gradient(135deg,#e6f5ee,#edf7f7,#f5faf7)}
+.toast{background:linear-gradient(110deg,#124f4a,#176b63);box-shadow:0 8px 0 #1e33432b,0 15px 30px #23374b35}
+.form-footer{background:#f8fbf9}
+.side-brand strong{font-size:13px;line-height:1.2}
+.analytics-note{background:linear-gradient(110deg,#eaf6f0,#edf6f7);border-left-color:#58aa96;color:#426e66}
+.analytics-grid>.card{min-width:0}
+.analytics-chart{height:320px;min-width:0;max-width:100%;overflow:hidden}
+.analytics-chart canvas{max-width:100%}
+.analytics-footnote{line-height:1.7;margin:14px 2px}
+.analytics-stats .stat{min-width:0;gap:10px}
+.analytics-stats .stat-description{line-height:1.45}
+@media(max-width:1050px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero-sticker{position:relative;top:auto;right:auto;margin:0 0 12px;transform:rotate(-1deg)}.stats{gap:9px}.form-tabs{gap:6px;padding:10px}.tab{gap:7px;padding:7px 11px 7px 7px;font-size:11px}.tab-sticker{flex-basis:30px;width:30px;height:30px;border-radius:11px;font-size:17px}.analytics-grid{grid-template-columns:1fr}.analytics-chart{height:280px}.analytics-stats{grid-template-columns:1fr 1fr}.side-brand strong{font-size:12px}}
+.map-panel{overflow:hidden;border:1px solid #dcebe6;border-radius:16px;background:#fff}.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:linear-gradient(110deg,#f1f8f5,#eef6f7)}.map-toolbar>div:first-child{min-width:0}.map-toolbar strong,.map-toolbar small{display:block}.map-toolbar strong{color:#236e64;font-size:13px}.map-toolbar small{margin-top:3px}.map-toolbar .toolbar{width:auto;flex-wrap:nowrap}.map-toolbar .btn{padding:8px 12px}.map-panel iframe{display:block;width:100%;height:min(65vh,600px);min-height:360px;border:0;background:#edf6f2}
+@media(max-width:760px){.map-toolbar{align-items:flex-start;flex-direction:column}.map-toolbar .toolbar{width:100%;gap:6px}.map-toolbar .toolbar .btn{flex:1;padding:8px 6px}.map-panel iframe{height:55vh;min-height:340px}}
+#loginView.landing-page{display:block;min-height:100vh;background:linear-gradient(180deg,#f8fbf8,#f1f7f4);color:#24443e}
+.site-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto;padding:18px 30px}
+.site-brand{display:flex;align-items:center;gap:12px;color:#164e43;text-decoration:none}
+.site-brand img{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 4px 14px #1f5a491a}
+.site-brand strong,.site-brand small{display:block}.site-brand strong{font-size:15px;line-height:1.35}.site-brand small{margin-top:3px;color:#678178;font-size:11px}
+.site-nav{display:flex;align-items:center;gap:24px}.site-nav>a:not(.btn){color:#526f66;text-decoration:none;font-size:13px}.site-nav>a:not(.btn):hover{color:#168c82}
+.landing-main{max-width:1240px;margin:0 auto;padding:0 30px 60px}
+.landing-hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px;min-height:560px;padding:48px 0 64px}
+.landing-copy .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #d5e9df;border-radius:999px;background:#fff;color:#39816e;letter-spacing:1.1px}
+.landing-copy h1{margin:20px 0 15px;color:#174e43;font-size:clamp(38px,5.2vw,64px);line-height:1.16;font-weight:700;letter-spacing:-.7px}
+.landing-copy h1 span{color:#258a77}.landing-copy>p{max-width:570px;margin:0;color:#627a72;font-size:16px;line-height:1.9}
+.landing-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.landing-actions .btn{padding:13px 20px;border-radius:13px;text-decoration:none}
+.landing-actions .btn-line{border-color:#cfe1d9;color:#386b5d}
+.landing-highlights{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:30px;color:#55756a;font-size:12px}.landing-highlights span{display:inline-flex;align-items:center;gap:7px}.landing-highlights i{width:8px;height:8px;border-radius:50%;background:#56ad8e;box-shadow:0 0 0 4px #56ad8e1c}
+.landing-visual{position:relative;padding:0 10px 30px 0}
+.landing-visual:before{content:"";position:absolute;inset:30px -8px 0 35px;border-radius:30px;background:linear-gradient(145deg,#dcefe5,#dcebf0);transform:rotate(2.5deg)}
+.landing-photo-frame{position:relative;aspect-ratio:1385 / 766;overflow:hidden;border:7px solid #fff;border-radius:26px;box-shadow:0 24px 55px #174e4326}
+.landing-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.landing-section{padding:48px 0}.landing-section-head{max-width:670px;margin:0 auto 28px;text-align:center}.landing-section-head .eyebrow{color:#39816e;letter-spacing:1.2px}.landing-section-head h2{margin:10px 0;color:#194e43;font-size:clamp(25px,3vw,34px)}.landing-section-head p{margin:0;color:#71867d;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.feature-card{padding:23px;border:1px solid #e2eee7;border-radius:19px;background:#fff;box-shadow:0 10px 30px #1a59440b}.feature-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:15px;background:linear-gradient(145deg,#e5f5ec,#e7f2f6);color:#27836e;font-size:23px}.feature-card h3{margin:0 0 8px;color:#285d50;font-size:16px}.feature-card p{margin:0;color:#73867f;font-size:13px;line-height:1.8}
+.community-band{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;margin-top:26px;padding:24px 28px;border:1px solid #dcece4;border-radius:20px;background:linear-gradient(110deg,#e9f5ee,#eef6f7)}.community-band h3{margin:0 0 5px;color:#245d4f;font-size:18px}.community-band p{margin:0;color:#667e74;font-size:13px;line-height:1.7}.community-band .btn{text-decoration:none;white-space:nowrap}
+.login-section{display:grid;grid-template-columns:1fr minmax(320px,440px);align-items:center;gap:50px;margin:32px 0 0;padding:38px;border:1px solid #deebe4;border-radius:26px;background:#fff;box-shadow:0 18px 45px #1c59410d}
+.login-intro .eyebrow{color:#39816e;letter-spacing:1.3px}.login-intro h2{margin:10px 0;color:#194e43;font-size:30px}.login-intro p{max-width:480px;color:#70847b;line-height:1.8}.login-intro .login-small-logo{width:78px;height:78px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 8px 20px #1f5a4914}
+.login-card{padding:25px;border:1px solid #e4eee8;border-radius:19px;background:#fcfefd}.login-box{width:100%}.login-box h2{font-size:25px;color:#194e43}.login-card .notice{background:#edf6f1;color:#557267}.login-card .field input:focus{border-color:#4eaa8e;box-shadow:0 0 0 3px #4eaa8e20}
+.site-footer{display:flex;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto;padding:22px 30px 30px;color:#788b83;font-size:11px}.site-footer strong{color:#426c5e}
+@media(max-width:900px){.landing-hero{gap:32px;min-height:500px}.login-section{gap:28px;padding:28px}.community-band{grid-template-columns:1fr}.community-band .btn{justify-self:start}}
+@media(max-width:680px){.site-header{padding:14px 18px}.site-brand img{width:46px;height:46px}.site-brand strong{font-size:13px}.site-brand small{font-size:10px}.site-nav{gap:10px}.site-nav>a:not(.btn){display:none}.site-nav .btn{padding:9px 12px;font-size:12px}.landing-main{padding:0 18px 35px}.landing-hero{grid-template-columns:1fr;gap:32px;min-height:0;padding:36px 0 44px}.landing-copy h1{font-size:42px}.landing-copy>p{font-size:14px}.landing-visual{padding:0 4px 26px 0}.landing-photo-frame{border-width:5px;border-radius:21px}.feature-grid{grid-template-columns:1fr}.landing-section{padding:35px 0}.feature-card{padding:19px}.community-band{padding:20px}.login-section{grid-template-columns:1fr;gap:18px;margin-top:18px;padding:19px;border-radius:20px}.login-intro h2{font-size:24px}.login-intro .login-small-logo{width:60px;height:60px}.login-card{padding:17px}.site-footer{flex-direction:column;padding:20px 18px}.login-card .form-footer{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.landing-actions .btn,.site-nav .btn{transition:transform .2s ease,box-shadow .2s ease}.landing-actions .btn:hover,.site-nav .btn:hover{transform:translateY(-2px)}}
+#loginView.landing-page{background:#fff}
+#loginView .landing-main{max-width:none;margin:0;padding:0}
+#loginView .landing-hero{grid-template-columns:1fr 1fr;gap:0;align-items:stretch;min-height:100vh;padding:0}
+#loginView .landing-copy{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:100vh;padding:56px clamp(34px,5.5vw,88px) 28px;background:#fff}
+#loginView .split-copy-content{width:100%;max-width:650px;margin:auto 0}
+#loginView .split-logo{display:block;width:94px;height:94px;margin:0 0 26px;object-fit:contain}
+#loginView .split-title{margin:0;color:#23403d;font-family:Arial,sans-serif;font-size:clamp(40px,4.2vw,62px);font-weight:700;letter-spacing:-1.5px;line-height:1.12}
+#loginView .split-kicker{margin:14px 0 12px;color:#167d76;font-size:15px;font-weight:500;letter-spacing:.3px}
+#loginView .split-org{margin:0;color:#333d3e;font-size:clamp(18px,2vw,25px);line-height:1.55}
+#loginView .split-enter{display:flex;align-items:center;justify-content:center;width:100%;max-width:630px;min-height:58px;margin-top:12px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+#loginView .split-footer{margin:40px 0 0;color:#a0a9ad;font-size:11px;line-height:1.7}
+#loginView .landing-visual{height:100vh;min-height:560px;padding:0}
+#loginView .landing-visual:before{display:none}
+#loginView .landing-photo-frame{height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+#loginView .landing-photo{object-fit:cover;object-position:center}
+#loginView .landing-section{max-width:1180px;margin:0 auto;padding:64px 30px}
+@media(max-width:760px){#loginView .landing-hero{grid-template-columns:1fr;min-height:0}#loginView .landing-copy{min-height:560px;padding:30px 24px 20px}#loginView .split-logo{width:72px;height:72px;margin-bottom:20px}#loginView .split-title{font-size:clamp(36px,10vw,48px);letter-spacing:-1px}#loginView .split-kicker{font-size:13px}#loginView .split-org{font-size:19px}#loginView .split-enter{min-height:54px}#loginView .split-footer{margin-top:32px}#loginView .landing-visual{height:40vh;min-height:260px}#loginView .landing-section{padding:42px 20px}}
+@media(max-width:420px){#loginView .landing-copy{min-height:520px;padding:26px 20px 18px}#loginView .split-logo{width:64px;height:64px}#loginView .landing-visual{height:34vh;min-height:230px}}
+.public-page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid #e4eee8;background:#fff}
+.public-page-brand{display:flex;align-items:center;gap:11px;color:#23403d;text-decoration:none}.public-page-brand img{width:46px;height:46px;object-fit:contain}
+.public-page-brand strong,.public-page-brand small{display:block}.public-page-brand strong{font-size:14px}.public-page-brand small{margin-top:3px;color:#71867f;font-size:11px}
+.public-page-actions{display:flex;gap:9px;align-items:center}.public-page-actions .btn{white-space:nowrap}
+.public-about-main{display:flex;min-height:calc(100vh - 79px);flex-direction:column;justify-content:center}
+.public-about-main .landing-section{width:100%}
+.public-login-main{display:flex;min-height:calc(100vh - 79px);align-items:center;justify-content:center;padding:30px}
+.public-login-main .login-section{width:min(980px,100%);margin:0}
+@media(max-width:680px){.public-page-header{padding:12px 16px}.public-page-brand img{width:40px;height:40px}.public-page-brand strong{font-size:12px}.public-page-brand small{font-size:10px}.public-page-actions{gap:6px}.public-page-actions .btn{padding:8px 10px;font-size:11px}.public-about-main{min-height:calc(100vh - 65px)}.public-login-main{min-height:calc(100vh - 65px);padding:16px}.public-login-main .login-section{padding:19px}}
+#appView .sidebar{background:linear-gradient(180deg,#124f4a,#103f3b)}
+#appView .sidebar:before{display:block}
+#appView .side-brand{gap:10px}
+#appView .side-brand .side-logo{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:cover;border:2px solid #fff;border-radius:50%;background:#fff}
+#appView .nav-btn.sheets-link{text-decoration:none}
+@media(max-width:760px){#appView .side-brand{padding-right:1px;padding-left:1px}#appView .side-brand .side-logo{width:48px;height:48px;flex-basis:48px}}
+</style></head>
+<body>
+<div id="loginView" class="login-wrap landing-page">
+ <div id="publicHome" class="public-page">
+  <main class="landing-main" id="top"><section class="landing-hero" aria-labelledby="landingTitle">
+   <div class="landing-copy"><div class="split-copy-content">
+    <img class="split-logo" src="assets/logo-khao-ngio.jpg" alt="ตราโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว">
+    <h1 id="landingTitle" class="split-title">KAO NGIO<br>COMMUNITY HEALTH</h1>
+    <p class="split-kicker">COMMUNITY HEALTH PLATFORM</p>
+    <p class="split-org">โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว<br>อำเภอพล จังหวัดขอนแก่น</p>
+    <button type="button" class="btn btn-primary split-enter" onclick="showPublicPage('about')">เข้าสู่เว็บไซต์</button>
+   </div><footer class="split-footer">© 2026 KAO NGIO COMMUNITY HEALTH<br>ระบบสนับสนุนงานสุขภาพชุมชน</footer></div>
+   <div class="landing-visual"><div class="landing-photo-frame"><img class="landing-photo" src="assets/hospital-khao-ngio.jpg" alt="อาคารโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"></div></div>
+  </section></main>
+ </div>
+ <div id="publicAbout" class="public-page hidden">
+  <header class="public-page-header"><a class="public-page-brand" href="#" onclick="showPublicPage('home');return false"><img src="assets/logo-khao-ngio.jpg" alt=""><span><strong>KAO NGIO COMMUNITY HEALTH</strong><small>โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</small></span></a><div class="public-page-actions"><button type="button" class="btn btn-line" onclick="showPublicPage('home')">← หน้าแรก</button><button type="button" class="btn btn-primary" onclick="showPublicPage('staffLogin')">เข้าสู่ระบบเจ้าหน้าที่</button></div></header>
+  <main class="public-about-main"><section id="about" class="landing-section">
+   <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2>ข้อมูลที่ดี ช่วยให้ชุมชนวางแผนได้ดีขึ้น</h2><p>ระบบ KAO NGIO COMMUNITY HEALTH สนับสนุนการทำงานสำรวจและติดตามข้อมูลสำหรับเจ้าหน้าที่ โดยจัดข้อมูลให้อยู่ในรูปแบบที่เข้าถึงและนำไปใช้วางแผนได้สะดวก</p></div>
+   <div id="features" class="feature-grid">
+    <article class="feature-card"><div class="feature-icon" aria-hidden="true">⌂</div><h3>ข้อมูลครัวเรือนและบุคคล</h3><p>จัดเก็บและค้นหาข้อมูลสำรวจครัวเรือนกับข้อมูลพื้นฐานรายบุคคลในระบบเดียว</p></article>
+    <article class="feature-card"><div class="feature-icon" aria-hidden="true">♡</div><h3>ภาพรวมสุขภาพชุมชน</h3><p>ดูสรุปการคัดกรอง NCD และพฤติกรรมสุขภาพ เพื่อประกอบการติดตามและวางแผนงาน</p></article>
+    <article class="feature-card"><div class="feature-icon" aria-hidden="true">⌖</div><h3>เชื่อมโยงพื้นที่</h3><p>แสดงตำแหน่งครัวเรือนจากพิกัดที่บันทึก พร้อมแผนที่เพื่อช่วยดูบริบทของชุมชน</p></article>
+   </div>
+   <div class="community-band"><div><h3>ระบบสำหรับเจ้าหน้าที่ที่ได้รับอนุญาต</h3><p>ข้อมูลสุขภาพเป็นข้อมูลส่วนบุคคล การเข้าใช้งานและข้อมูลแต่ละส่วนควรจำกัดเฉพาะผู้เกี่ยวข้องตามสิทธิ์ที่ได้รับ</p></div><button type="button" class="btn btn-primary" onclick="showPublicPage('staffLogin')">เข้าสู่ระบบเจ้าหน้าที่ →</button></div>
+  </section></main>
+ </div>
+ <div id="publicStaffLogin" class="public-page hidden">
+  <header class="public-page-header"><a class="public-page-brand" href="#" onclick="showPublicPage('home');return false"><img src="assets/logo-khao-ngio.jpg" alt=""><span><strong>KAO NGIO COMMUNITY HEALTH</strong><small>อำเภอพล จังหวัดขอนแก่น</small></span></a><div class="public-page-actions"><button type="button" class="btn btn-line" onclick="showPublicPage('about')">← About the Platform</button></div></header>
+  <main class="public-login-main"><section id="staff-login" class="login-section" aria-labelledby="staffLoginTitle">
+   <div class="login-intro"><img class="login-small-logo" src="assets/logo-khao-ngio.jpg" alt="ตราโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"><div class="eyebrow" style="margin-top:18px">STAFF ACCESS</div><h2 id="staffLoginTitle">เข้าสู่ระบบสำหรับเจ้าหน้าที่</h2><p>ลงชื่อเข้าใช้เพื่อจัดการข้อมูลสำรวจและดูภาพรวมสุขภาพชุมชน</p></div>
+   <div class="login-card"><div class="login-box"><h2>ยินดีต้อนรับ</h2><p class="muted" style="font-size:13px;margin:0 0 20px">กรุณาใช้บัญชีที่ได้รับอนุญาต</p>
+    <div class="field"><label for="loginUser">ชื่อผู้ใช้งาน</label><input id="loginUser" autocomplete="username" placeholder="ชื่อผู้ใช้งาน"></div>
+    <div class="field"><label for="loginPass">รหัสผ่าน</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')login()"></div>
+    <button class="btn btn-primary btn-block" onclick="login()" id="loginBtn">เข้าสู่ระบบ <span style="margin-left:8px">→</span></button><p id="loginError" class="small" style="color:#c43b3b"></p>
+    <div class="notice">การใช้งานครั้งแรก: ตั้งค่าฐานข้อมูลและสร้างบัญชีผู้ดูแลระบบผ่านคู่มือติดตั้งก่อนเข้าสู่ระบบ</div>
+   </div></div>
+  </section></main>
+ </div>
+</div>
+<div id="appView" class="app hidden">
+<aside class="sidebar"><div class="side-brand"><img class="side-logo" src="assets/logo-khao-ngio.jpg" alt="โลโก้โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"><div><strong>KAO NGIO</strong><strong>COMMUNITY HEALTH</strong><span>PUBLIC HEALTH PLATFORM</span></div></div>
+<div class="nav-label">WORKSPACE</div>
+<button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">📊</span><span class="nav-text">ภาพรวมระบบ</span></button>
+<button class="nav-btn" data-page="analytics" onclick="showPage('analytics')"><span class="ico">🩺</span><span class="nav-text">Dashboard NCD & พฤติกรรม</span></button>
+<button class="nav-btn" data-page="households" onclick="showPage('households')"><span class="ico">🏘️</span><span class="nav-text">ทะเบียนครัวเรือน</span></button>
+<button class="nav-btn" data-page="basicProfiles" onclick="showPage('basicProfiles')"><span class="ico">🪪</span><span class="nav-text">แบบสำรวจข้อมูลพื้นฐาน</span></button>
+<button class="nav-btn" data-page="survey" onclick="newSurvey()"><span class="ico">📝</span><span class="nav-text">แบบสำรวจสุขภาพ</span></button>
+<button class="nav-btn" data-page="map" onclick="showPage('map')"><span class="ico">🗺️</span><span class="nav-text">แผนที่ครัวเรือน</span></button>
+<div class="nav-label">MANAGEMENT</div>
+<button class="nav-btn" data-page="reports" onclick="showPage('reports')"><span class="ico">📈</span><span class="nav-text">รายงานและส่งออก</span></button>
+<a id="sheetLink" class="nav-btn sheets-link admin-only hidden" href="#" target="_blank" rel="noopener noreferrer" title="เปิด Google Sheets ในแท็บใหม่"><span class="ico" aria-hidden="true">📄</span><span class="nav-text">Google Sheets</span></a>
+<button class="nav-btn admin-only" data-page="users" onclick="showPage('users')"><span class="ico">👥</span><span class="nav-text">จัดการผู้ใช้งาน</span></button>
+<div class="side-bottom"><button class="nav-btn" onclick="showPage('settings')"><span class="ico">⚙️</span><span class="nav-text">ตั้งค่าบัญชี</span></button><button class="nav-btn" onclick="logout()"><span class="ico">🚪</span><span class="nav-text">ออกจากระบบ</span></button><div class="profile"><div class="avatar" id="avatar">U</div><div><b id="profileName" style="font-size:12px">User</b><small id="profileRole">STAFF</small></div></div></div></aside>
+<main class="main">
+<header class="topbar"><div><div class="crumb">KAO NGIO COMMUNITY HEALTH / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">ภาพรวมระบบ</h1></div><div class="top-actions"><span class="pill" id="syncPill">● เชื่อมต่อระบบ</span><button id="headerAddButton" class="btn btn-primary" onclick="newSurvey()">＋ เพิ่มแบบสำรวจ</button></div></header>
+<section id="page-dashboard" class="page">
+<div class="hero"><span class="hero-sticker"><span>✦</span> สุขภาพดี เริ่มที่ชุมชน</span><div class="eyebrow">KAO NGIO COMMUNITY HEALTH · OVERVIEW</div><h2>ข้อมูลที่ดี สร้างชุมชนที่สุขภาพดีขึ้น</h2><p>ติดตามสถานการณ์ข้อมูลครัวเรือนและสุขภาพรายบุคคล พร้อมสนับสนุนการทำงานของเจ้าหน้าที่สาธารณสุข</p><button class="btn btn-primary" onclick="newSurvey()">เริ่มบันทึกข้อมูลใหม่ →</button></div>
+<div class="stats"><div class="card stat"><div class="stat-ico"><span>🏠</span></div><div class="stat-content"><span class="stat-label">COMMUNITY</span><strong id="statHouseholds">—</strong><span class="stat-description">ครัวเรือนทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>👨‍👩‍👧</span></div><div class="stat-content"><span class="stat-label">MEMBERS</span><strong id="statMembers">—</strong><span class="stat-description">สมาชิกทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>✅</span></div><div class="stat-content"><span class="stat-label">COMPLETED</span><strong id="statCompleted">—</strong><span class="stat-description">สำรวจเสร็จสมบูรณ์</span></div></div><div class="card stat"><div class="stat-ico"><span>📋</span></div><div class="stat-content"><span class="stat-label">IN PROGRESS</span><strong id="statDraft">—</strong><span class="stat-description">ร่าง / รอดำเนินการ</span></div></div></div>
+<div class="grid2"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>สถานะการสำรวจ</h3><p>สัดส่วนสถานะข้อมูลครัวเรือน</p></div></div><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div><div class="card"><div class="section-head" style="margin-top:0"><div><h3>กิจกรรมล่าสุด</h3><p>บันทึกการทำงานในระบบ</p></div></div><div id="recentList" class="small muted">กำลังโหลดข้อมูล...</div></div></div>
+</section>
+<section id="page-analytics" class="page hidden">
+ <div class="notice analytics-note">สรุปจากคำตอบสมาชิกอายุ 15 ปีขึ้นไปในแบบสำรวจ เป็นข้อมูลเชิงพรรณนา ไม่ใช่การวินิจฉัยโรค และนับตามรายการที่บันทึก</div>
+ <div id="analyticsNotice" class="notice hidden"></div>
+ <div class="stats analytics-stats">
+  <div class="card stat"><div class="stat-ico"><span>👥</span></div><div class="stat-content"><span class="stat-label">ADULT RECORDS</span><strong id="analyticsAdultMembers">—</strong><span class="stat-description">รายการสมาชิกอายุ 15 ปีขึ้นไป</span></div></div>
+  <div class="card stat"><div class="stat-ico"><span>🩸</span></div><div class="stat-content"><span class="stat-label">DIABETES SCREENING</span><strong id="analyticsDiabetesResponded">—</strong><span class="stat-description">ตอบคำถามคัดกรองเบาหวาน</span></div></div>
+  <div class="card stat"><div class="stat-ico"><span>💓</span></div><div class="stat-content"><span class="stat-label">BLOOD PRESSURE</span><strong id="analyticsBpResponded">—</strong><span class="stat-description">ตอบคำถามคัดกรองความดัน</span></div></div>
+  <div class="card stat"><div class="stat-ico"><span>🗒️</span></div><div class="stat-content"><span class="stat-label">CANCER SCREENING</span><strong id="analyticsCancerReported">—</strong><span class="stat-description">มีข้อความบันทึกการคัดกรองมะเร็ง</span></div></div>
+ </div>
+ <div class="grid2 analytics-grid">
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h3>สถานะการคัดกรอง NCD</h3><p>เบาหวานและความดันโลหิต · จำนวนคำตอบ</p></div></div><div class="chart-wrap analytics-chart"><canvas id="analyticsNcdChart"></canvas></div></div>
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h3>พฤติกรรมสุขภาพ</h3><p>สรุปคำตอบของสมาชิกอายุ 15 ปีขึ้นไป</p></div></div><div class="chart-wrap analytics-chart"><canvas id="analyticsBehaviorChart"></canvas></div></div>
+ </div>
+ <p class="small muted analytics-footnote">คำตอบว่างแสดงเป็น “ไม่ระบุ” ไม่ถูกรวมเป็น “ไม่ใช่” · ข้อมูลมะเร็งนับเฉพาะช่องที่มีข้อความ ไม่ได้แปลผลหรือยืนยันการคัดกรอง</p>
+</section>
+<section id="page-households" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>ทะเบียนครัวเรือน</h3><p>ค้นหา ตรวจสอบ และจัดการข้อมูลครัวเรือน</p></div><div class="toolbar"><input id="householdSearch" class="search" placeholder="ค้นหารหัสครัวเรือน / ผู้เก็บข้อมูล" oninput="renderHouseholds()"><button class="btn btn-primary" onclick="newSurvey()">＋ เพิ่มข้อมูล</button></div></div><div class="table-wrap"><table><thead><tr><th>รหัสครัวเรือน</th><th>ผู้เก็บข้อมูล</th><th>สถานะ</th><th>อัปเดตล่าสุด</th><th>จัดการ</th></tr></thead><tbody id="householdRows"><tr><td colspan="5" class="empty">กำลังโหลด...</td></tr></tbody></table></div></div></section>
+<section id="page-basicProfiles" class="page hidden">
+ <div id="basicProfilesList" class="card">
+  <div class="section-head" style="margin-top:0"><div><h3>แบบสำรวจข้อมูลพื้นฐาน</h3><p>ทะเบียนข้อมูลส่วนบุคคลและข้อมูลครัวเรือน</p></div><div class="toolbar"><input id="basicProfileSearch" class="search" placeholder="ค้นหาลำดับ เลขประจำตัว หรือชื่อ-สกุล" oninput="searchBasicProfiles()"><button class="btn btn-primary" onclick="newBasicProfile()">＋ เพิ่มข้อมูล</button></div></div>
+  <div class="notice">ข้อมูลเลขประจำตัวและสุขภาพเป็นข้อมูลส่วนบุคคลอ่อนไหว โปรดบันทึกเมื่อได้รับอนุญาต และจำกัดการเข้าถึงเฉพาะผู้เกี่ยวข้อง</div>
+  <div class="table-wrap"><table><thead><tr><th>ลำดับ</th><th>เลขประจำตัวประชาชน</th><th>ชื่อ-สกุล</th><th>อายุ</th><th>เพศ</th><th>สถานะในบ้าน</th><th>จัดการ</th></tr></thead><tbody id="basicProfileRows"><tr><td colspan="7" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
+  <p id="basicProfileSummary" class="muted small"></p>
+ </div>
+ <div id="basicProfileEditor" class="card hidden">
+  <div class="section-head" style="margin-top:0"><div><h3 id="basicProfileFormTitle">เพิ่มแบบสำรวจข้อมูลพื้นฐาน</h3><p>กรอกข้อมูลตามแบบสำรวจที่ได้รับอนุมัติ</p></div><button class="btn btn-line" onclick="cancelBasicProfile()">ยกเลิก</button></div>
+  <div class="notice">โปรดตรวจสอบความยินยอมและความถูกต้องก่อนบันทึก หลีกเลี่ยงการเปิดเผยเลขประจำตัวหรือข้อมูลสุขภาพแก่ผู้ไม่มีสิทธิ์</div>
+  <div class="form-grid">
+   <div class="field"><label for="basicRecordNo">1. ลำดับ</label><input id="basicRecordNo" readonly placeholder="กำหนดอัตโนมัติเมื่อบันทึก"></div>
+   <div class="field"><label for="basicCitizenId">2. เลขที่ประจำตัวประชาชน</label><input id="basicCitizenId" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="ตัวเลข 13 หลัก"></div>
+   <div class="field"><label for="basicFullName">3. ชื่อ-สกุล</label><input id="basicFullName" type="text" maxlength="150" autocomplete="off"></div>
+   <div class="field"><label for="basicBirthDate">4. วันเดือนปีเกิด</label><input id="basicBirthDate" type="date" onchange="updateBasicAge()"></div>
+   <div class="field"><label for="basicAge">5. อายุ (ปี)</label><input id="basicAge" type="number" min="0" max="130" inputmode="numeric"></div>
+   <div class="field"><label for="basicGender">6. เพศ</label><select id="basicGender"><option value="">เลือก</option><option>ชาย</option><option>หญิง</option><option>อื่น ๆ</option><option>ไม่ระบุ</option></select></div>
+   <div class="field"><label for="basicMaritalStatus">7. สถานภาพสมรส</label><select id="basicMaritalStatus"><option value="">เลือก</option><option>โสด</option><option>สมรส</option><option>หม้าย</option><option>หย่า/แยกกันอยู่</option><option>ไม่ระบุ</option></select></div>
+   <div class="field"><label for="basicOccupation">8. อาชีพ</label><input id="basicOccupation" type="text" maxlength="150"></div>
+   <div class="field"><label for="basicHouseholdRole">9. สถานะในบ้าน</label><select id="basicHouseholdRole"><option value="">เลือก</option><option>หัวหน้าครัวเรือน</option><option>คู่สมรส</option><option>บุตร</option><option>บิดา/มารดา</option><option>ญาติ</option><option>ผู้อาศัย</option><option>อื่น ๆ</option></select></div>
+   <div class="field"><label for="basicEducation">10. การศึกษา</label><select id="basicEducation"><option value="">เลือก</option><option>ไม่ได้ศึกษา</option><option>ประถมศึกษา</option><option>มัธยมศึกษาตอนต้น</option><option>มัธยมศึกษาตอนปลาย/ปวช.</option><option>ปวส./อนุปริญญา</option><option>ปริญญาตรี</option><option>สูงกว่าปริญญาตรี</option><option>ไม่ระบุ</option></select></div>
+   <div class="field"><label for="basicFamilyPlanning">11. การวางแผนครอบครัว</label><input id="basicFamilyPlanning" type="text" maxlength="250" placeholder="ระบุวิธีหรือข้อมูลตามแบบสำรวจ"></div>
+   <div class="field"><label for="basicHealthcareRights">12. สิทธิด้านการรักษาพยาบาล</label><input id="basicHealthcareRights" type="text" maxlength="250" placeholder="เช่น บัตรทอง ประกันสังคม ข้าราชการ"></div>
+   <div class="field full"><label for="basicConditions">13. โรคประจำตัว/ความพิการ</label><textarea id="basicConditions" rows="3" maxlength="1000"></textarea></div>
+   <div class="field"><label for="basicFatherCitizenId">14. เลขประจำตัวบิดา</label><input id="basicFatherCitizenId" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="ตัวเลข 13 หลัก"></div>
+   <div class="field"><label for="basicMotherCitizenId">15. เลขประจำตัวมารดา</label><input id="basicMotherCitizenId" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="ตัวเลข 13 หลัก"></div>
+   <div id="basicLegacyParentNote" class="notice full hidden">พบข้อมูลเลขประจำตัวบิดา/มารดารูปแบบเดิมที่ยังไม่แยกว่าเป็นของผู้ใด ข้อมูลเดิมจะถูกเก็บรักษาไว้ โปรดกรอกแยกช่องเมื่อยืนยันได้</div>
+   <div class="field"><label for="basicMoveType">16. ประเภทการย้าย</label><select id="basicMoveType"><option value="">เลือก</option><option>ย้ายเข้า</option><option>ย้ายออก</option><option>ไม่เกี่ยวข้อง</option></select></div>
+   <div class="field"><label for="basicMoveDate">วันเดือนปีย้ายเข้า/ย้ายออก</label><input id="basicMoveDate" type="date"></div>
+  </div>
+  <div class="form-footer"><span class="small muted">กรอกข้อมูลอย่างน้อย 1 ช่อง สามารถเว้นช่องอื่นได้</span><div class="toolbar"><button class="btn btn-line" onclick="cancelBasicProfile()">ยกเลิก</button><button class="btn btn-primary" onclick="saveBasicProfile()">บันทึกข้อมูล</button></div></div>
+ </div>
+</section>
+<section id="page-survey" class="page hidden"><div class="card form-card"><div class="form-tabs" id="formTabs"></div><div class="form-body" id="formBody"></div><div class="form-footer"><button class="btn btn-line" onclick="prevTab()">← ย้อนกลับ</button><div style="display:flex;gap:8px"><button class="btn btn-line" onclick="saveSurvey(false)">บันทึกร่าง</button><button class="btn btn-primary" id="nextBtn" onclick="nextTab()">ถัดไป →</button></div></div></div></section>
+<section id="page-map" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>ตำแหน่งครัวเรือน</h3><p>Google Maps · ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</p></div><button class="btn btn-line" onclick="loadHouseholds()">↻ รีเฟรช</button></div><div id="mapContent" class="map-panel"><div class="map-toolbar"><div><strong id="mapLocationTitle">ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</strong><small id="mapLocationDetail" class="muted">แผนที่พื้นที่ชุมชน</small></div><div class="toolbar"><button class="btn btn-soft" aria-label="ซูมออก" onclick="zoomMap(-1)">−</button><span id="mapZoomLabel" class="small muted">ระดับ 13</span><button class="btn btn-soft" aria-label="ซูมเข้า" onclick="zoomMap(1)">＋</button><button class="btn btn-line" onclick="showCommunityMap()">พื้นที่ชุมชน</button></div></div><iframe id="householdMap" title="Google Maps ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="notice">แผนที่โหลดจาก Google Maps และส่งคำค้นหาพื้นที่ชุมชนให้ Google; เมื่อเลือกครัวเรือน พิกัด GPS ของรายการนั้นจะถูกส่งไปด้วย</div><div id="mapList"></div></div></section>
+<section id="page-reports" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>รายงานและส่งออกข้อมูล</h3><p>ดาวน์โหลดรายการครัวเรือนในรูปแบบ CSV ซึ่งเปิดด้วย Excel ได้</p></div></div><div class="notice">ไฟล์ส่งออกอาจมีข้อมูลสุขภาพส่วนบุคคล ควรจัดเก็บและส่งต่อเฉพาะผู้มีสิทธิ์เข้าถึง</div><button class="btn btn-primary" onclick="exportCSV()">↓ ส่งออกทะเบียนครัวเรือน CSV / Excel</button><div style="margin-top:18px" id="reportSummary" class="muted small"></div></div></section>
+<section id="page-users" class="page hidden"><div class="grid2"><div class="card"><h3 style="margin-top:0">สร้างบัญชีผู้ใช้งาน</h3><div class="field"><label>ชื่อผู้ใช้ (อังกฤษ/ตัวเลข 4–30 ตัว)</label><input id="newUsername"></div><div class="field"><label>ชื่อที่แสดง</label><input id="newDisplay"></div><div class="field"><label>รหัสผ่าน (อย่างน้อย 12 ตัว)</label><input id="newPassword" type="password"></div><div class="field"><label>บทบาท</label><select id="newRole"><option value="staff">เจ้าหน้าที่สำรวจ</option><option value="admin">ผู้ดูแลระบบ</option></select></div><button class="btn btn-primary" onclick="createUser()">สร้างบัญชี</button></div><div class="card"><h3 style="margin-top:0">บัญชีผู้ใช้งาน</h3><div id="usersList" class="small muted">กำลังโหลด...</div></div></div></section>
+<section id="page-settings" class="page hidden"><div class="card" style="max-width:620px"><h3 style="margin-top:0">เปลี่ยนรหัสผ่าน</h3><div class="field"><label>รหัสผ่านปัจจุบัน</label><input type="password" id="currentPassword"></div><div class="field"><label>รหัสผ่านใหม่ (อย่างน้อย 12 ตัว)</label><input type="password" id="newPasswordChange"></div><button class="btn btn-primary" onclick="changePassword()">บันทึกรหัสผ่านใหม่</button><div class="notice">ควรใช้รหัสผ่านที่ไม่ซ้ำกับบริการอื่น และไม่เปิดเผยบัญชีผู้ใช้งานร่วมกัน</div></div></section>
+</main></div><div id="toast" class="toast hidden"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycby8DpQQF8W8WZIVIhW7sUKhb8vuVzJQ-mipvHmW_3CM7FL8MtfmEolUs-VtEcQrB-Y9/exec';
+let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, mapInitialized=false, mapZoom=13, mapTarget={query:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
+const sections=[
+ {id:'s1',title:'1. ข้อมูลครัวเรือน',sub:'ประเภทและลักษณะครัวเรือน',html:`
+ <h3>ส่วนที่ 1 ประเภทและลักษณะครัวเรือน</h3><p>บันทึกข้อมูลทั่วไปและสภาพเศรษฐกิจของครัวเรือน</p><div class="form-grid">
+ ${field('รหัสครัวเรือน','householdCode','text','เช่น 1-1',true)}
+ ${field('ชื่อผู้เก็บข้อมูล','collector','text','ชื่อ-นามสกุล')}
+ ${selectField('ประเภทครัวเรือน','householdType',['ครัวเรือนเดี่ยว (คนเดียว)','ครัวเรือนคู่สมรส (ไม่มีบุตร)','ครัวเรือนครอบครัวเดี่ยว (พ่อ/แม่ + บุตร)','ครัวเรือนครอบครัวขยาย (3 รุ่นขึ้นไป)','อื่น ๆ'])}
+ ${field('ประเภทอื่น ๆ ระบุ','householdTypeOther')}
+ ${field('จำนวนสมาชิกทั้งหมด','memberTotal','number')}
+ ${field('ชาย (คน)','maleCount','number')}${field('หญิง (คน)','femaleCount','number')}${field('เพศทางเลือก (คน)','otherGenderCount','number')}
+ ${selectField('ลักษณะที่พักอาศัย','houseType',['บ้านถาวร (ก่ออิฐ/คอนกรีต)','บ้านไม้','บ้านทรงไทย/ยกสูง','บ้านชั่วคราว/เพิงพัก','อื่น ๆ'])}
+ ${field('ที่พักอาศัยอื่น ๆ ระบุ','houseTypeOther')}
+ ${selectField('การถือครองที่พักอาศัย','ownership',['บ้านตนเอง/ครอบครัว','เช่า','อาศัยผู้อื่น (ไม่เสียค่าเช่า)','อื่น ๆ'])}
+ ${selectField('รายได้รวมต่อเดือน','income',['ต่ำกว่า 3,000 บาท','3,000–5,000 บาท','5,001–10,000 บาท','10,001–20,000 บาท','20,001–30,000 บาท','มากกว่า 30,000 บาท','ไม่แน่ใจ / ไม่ต้องการบอก'])}
+ ${checkField('แหล่งรายได้หลัก (เลือกได้หลายข้อ)','incomeSources',['เกษตรกรรม','รับจ้างทั่วไป','ค้าขาย / ธุรกิจ','รับราชการ / รัฐวิสาหกิจ','เงินโอน / เงินช่วยเหลือจากญาติ/ครอบครัว','เบี้ยยังชีพ / สวัสดิการรัฐ','อื่น ๆ'])}
+ ${selectField('ครัวเรือนเป็นหนี้หรือไม่','debtStatus',['ไม่มีหนี้','มีหนี้','ไม่แน่ใจ / ไม่ต้องการบอก'])}
+ ${field('ยอดหนี้รวมโดยประมาณ (บาท)','debtAmount','number')}
+ </div>`},
+ {id:'s2',title:'2. สมาชิก',sub:'ทะเบียนสมาชิกในครัวเรือน',html:`
+ <h3>ส่วนที่ 2 ทะเบียนสมาชิกในครัวเรือน</h3><p>เพิ่มสมาชิกได้ตามจำนวนจริง โดยอ้างอิงรหัสสถานะและสิทธิการรักษาจากแบบสำรวจ</p><div id="membersContainer"></div><button class="btn btn-soft" onclick="addMember()">＋ เพิ่มสมาชิก</button>`},
+ {id:'s3',title:'3. สิ่งแวดล้อม',sub:'สภาพแวดล้อมและสุขาภิบาล',html:`
+ <h3>ส่วนที่ 3 สภาพแวดล้อมและสุขาภิบาลของครัวเรือน</h3><p>ข้อมูลน้ำดื่ม น้ำใช้ การจัดการของเสีย และสุขาภิบาลอาหาร</p><div class="form-grid">
+ ${selectField('แหล่งน้ำดื่มหลัก','drinkingWater',['น้ำประปา','น้ำดื่มบรรจุขวด/ถัง','น้ำบาดาล','น้ำบ่อ / น้ำฝน','อื่น ๆ'])}
+ ${selectField('แหล่งน้ำใช้หลัก','utilityWater',['น้ำประปา','น้ำบาดาล','น้ำบ่อ/น้ำฝน','อื่น ๆ'])}
+ ${selectField('คุณภาพน้ำตามความรู้สึก','waterQuality',['ดีมาก','ดี','พอใช้','ไม่ดี / มีตะกอน / มีกลิ่น'])}
+ ${field('จำนวนถังน้ำ (ใบ)','tankCount','number')}${field('จำนวนโอ่ง (ใบ)','jarCount','number')}${field('จำนวนอ่างน้ำ (ใบ)','basinCount','number')}
+ ${selectField('ความสะอาดภายในบ้าน','insideClean',['สะอาดมาก','สะอาด','พอใช้','ไม่สะอาด'])}
+ ${selectField('ความสะอาดภายนอกบ้าน','outsideClean',['สะอาดมาก','สะอาด','พอใช้','ไม่สะอาด'])}
+ ${selectField('สภาพส้วม','toilet',['สะอาด / ใช้การได้ดี','สกปรก / ชำรุด','ไม่มีส้วม'])}
+ ${selectField('การกำจัดขยะมูลฝอย','waste',['มีรถเก็บขยะมารับ','เผา','ฝังกลบ','ทิ้งรวมกองในชุมชน','อื่น ๆ'])}
+ ${selectField('การคัดแยกขยะ','wasteSort',['ไม่คัดแยก','คัดแยก','อื่น ๆ'])}
+ ${selectField('การเก็บรักษาอาหาร','foodStorage',['มีตู้เย็น','ไม่มีตู้เย็น – ปรุงสดทุกมื้อ','ไม่มีตู้เย็น – เก็บในตู้ / ภาชนะมีฝาปิด'])}
+ ${selectField('พฤติกรรมล้างมือก่อนอาหาร','handwash',['ล้างมือทุกครั้ง','ล้างมือบางครั้ง','ไม่ค่อยล้างมือ'])}
+ ${checkField('ประเภทอาหารที่บริโภค','foodTypes',['อาหารสดจากร้านค้า/แผงลอยนำมาปรุงเองที่บ้าน','อาหารปรุงเสร็จจากร้านค้า/แผงลอย','อาหารกึ่งสำเร็จรูป','อาหารแช่แข็ง','อาหารจากธรรมชาติ (ปลูกเอง/หาเอง)'])}
+ ${selectField('ความถี่อาหารสด','foodFreq1',['ทุกวัน','บ่อยครั้ง (3–4 วัน/สัปดาห์)','นาน ๆ ครั้ง','ไม่บริโภค'])}
+ ${selectField('ความถี่อาหารปรุงเสร็จ','foodFreq2',['ทุกวัน','บ่อยครั้ง (3–4 วัน/สัปดาห์)','นาน ๆ ครั้ง','ไม่บริโภค'])}
+ ${selectField('ความถี่อาหารกึ่งสำเร็จรูป','foodFreq3',['ทุกวัน','บ่อยครั้ง (3–4 วัน/สัปดาห์)','นาน ๆ ครั้ง','ไม่บริโภค'])}
+ ${selectField('ความถี่อาหารแช่แข็ง','foodFreq4',['ทุกวัน','บ่อยครั้ง (3–4 วัน/สัปดาห์)','นาน ๆ ครั้ง','ไม่บริโภค'])}
+ ${selectField('ความถี่อาหารธรรมชาติ','foodFreq5',['ทุกวัน','บ่อยครั้ง (3–4 วัน/สัปดาห์)','นาน ๆ ครั้ง','ไม่บริโภค'])}
+ </div>`},
+ {id:'s4',title:'4. สุขภาพ',sub:'ประวัติสุขภาพและ NCD',html:`
+ <h3>ส่วนที่ 4 ข้อมูลสุขภาพรายบุคคล</h3><p>บันทึกประวัติสุขภาพทั่วไป การคัดกรอง NCD และข้อมูลแม่และเด็ก</p><div id="healthMembers"></div>
+ <div class="member-card"><strong>สุขภาพแม่และเด็ก</strong><div class="form-grid">
+ ${selectField('มีหญิงตั้งครรภ์ในครัวเรือน','pregnant',['มี','ไม่มี'])}${field('อายุครรภ์ (สัปดาห์)','gestationalWeeks','number')}
+ ${selectField('ฝากครรภ์ตามนัด','ancFollow',['ใช่','ไม่ใช่','ไม่มีหญิงตั้งครรภ์'])}
+ ${selectField('มีเด็กอายุต่ำกว่า 5 ปี','under5',['มี','ไม่มี'])}${field('จำนวนเด็ก (คน)','under5Count','number')}
+ ${selectField('เด็กได้รับวัคซีนครบตามเกณฑ์','childVaccines',['ใช่','ไม่ใช่','ไม่มีเด็ก'])}
+ ${selectField('น้ำหนัก/ส่วนสูงเด็กอยู่ในเกณฑ์ปกติ','childGrowth',['ใช่','ไม่ใช่','ไม่ทราบ','ไม่มีเด็ก'])}
+ ${selectField('เด็กได้รับนมแม่อย่างน้อย 6 เดือน','breastfeeding',['ใช่','ไม่ใช่','ไม่มีเด็ก'])}
+ ${selectField('พัฒนาการเด็กอยู่ในเกณฑ์ปกติ','childDevelopment',['ใช่','ไม่ใช่','ไม่ทราบ','ไม่มีเด็ก'])}
+ </div></div>`},
+ {id:'s5',title:'5. พฤติกรรม',sub:'พฤติกรรมสุขภาพรายบุคคล',html:`
+ <h3>ส่วนที่ 5 พฤติกรรมสุขภาพรายบุคคล</h3><p>กรอกสำหรับสมาชิกอายุ 15 ปีขึ้นไป</p><div id="behaviorMembers"></div>`},
+ {id:'s6',title:'6. การเข้าถึงบริการ',sub:'การใช้บริการสุขภาพของครัวเรือน',html:`
+ <h3>ส่วนที่ 6 การเข้าถึงบริการสุขภาพของครัวเรือน</h3><p>ข้อมูลการรับบริการ อุปสรรค และความต้องการบริการสุขภาพ</p><div class="form-grid">
+ ${selectField('เมื่อมีคนป่วย ส่วนใหญ่ไปรับบริการที่ไหนก่อน','firstService',['รพ.สต.','โรงพยาบาลของรัฐ','โรงพยาบาลเอกชน','คลินิกเอกชน','ซื้อยากินเอง','รักษาพื้นบ้าน / หมอพื้นบ้าน','อื่น ๆ'])}
+ ${selectField('ระยะทางถึงหน่วยบริการใกล้ที่สุด','distance',['น้อยกว่า 1 กม.','1–5 กม.','มากกว่า 5 กม.'])}
+ ${selectField('พาหนะที่ใช้ไปรับบริการ','transport',['เดินเท้า','รถจักรยานยนต์','รถยนต์ส่วนตัว','รถสาธารณะ','พึ่งพาผู้อื่น'])}
+ ${selectField('ปัญหาการเข้าถึงบริการใน 12 เดือน','accessProblem',['ไม่มีปัญหา','มีปัญหา'])}
+ ${checkField('ปัญหาที่พบ','problemTypes',['ค่าใช้จ่ายสูง','ไม่มีพาหนะ','ไม่มีเวลา / งานยุ่ง','บริการไม่ครอบคลุม','อื่น ๆ'])}
+ ${checkField('บริการสุขภาพที่ต้องการเพิ่มเติม','desiredServices',['การคัดกรองโรคเชิงรุกในชุมชน','การส่งเสริมสุขภาพผู้สูงอายุ','การดูแลสุขภาพแม่และเด็ก','บริการสุขภาพจิต','การเยี่ยมบ้านโดยเจ้าหน้าที่สาธารณสุข','ข้อมูลสุขภาพ / ความรู้สุขภาพ','อื่น ๆ'])}
+ ${field('ปัญหาสุขภาพที่ครัวเรือนเป็นห่วงมากที่สุด','mainConcern','text','',true)}
+ ${field('ข้อเสนอแนะต่อระบบสุขภาพชุมชน','suggestions','text','',true)}
+ </div><div class="field"><label>พิกัด GPS ของครัวเรือน</label><div class="toolbar"><input id="latitude" placeholder="Latitude" readonly><input id="longitude" placeholder="Longitude" readonly><button class="btn btn-soft" onclick="getGPS()">⌖ บันทึกตำแหน่งปัจจุบัน</button></div><span class="small muted">ขออนุญาตเจ้าของบ้านก่อนบันทึกพิกัดทุกครั้ง</span></div>
+ <div class="field"><label>สถานะการสำรวจ</label><select id="recordStatus"><option value="draft">บันทึกร่าง</option><option value="completed">สำรวจเสร็จสมบูรณ์</option></select></div>
+ </div>`}
+];
+function field(label,id,type='text',placeholder='',full=false){return `<div class="field ${full?'full':''}"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" ${type==='number'?'min="0"':''}></div>`}
+function selectField(label,id,opts){return `<div class="field"><label>${label}</label><select id="${id}"><option value="">เลือกข้อมูล</option>${opts.map(x=>`<option>${x}</option>`).join('')}</select></div>`}
+function checkField(label,id,opts){return `<div class="field full"><label>${label}</label><div class="check-grid">${opts.map(x=>`<label class="check"><input type="checkbox" name="${id}" value="${x}"><span>${x}</span></label>`).join('')}</div></div>`}
+async function api(action,data={}){if(!API_URL||API_URL.includes('PASTE_'))throw Error('กรุณากำหนด URL ของ Google Apps Script ในไฟล์ HTML ก่อน');const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})});return await res.json()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
+function showPublicPage(page){const pages={home:'publicHome',about:'publicAbout',staffLogin:'publicStaffLogin'};Object.values(pages).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(pages[page]).classList.remove('hidden');if(page==='staffLogin')document.getElementById('loginError').textContent='';window.scrollTo(0,0)}
+async function login(){const b=document.getElementById('loginBtn');b.disabled=true;b.textContent='กำลังตรวจสอบ...';try{const r=await api('login',{username:loginUser.value,password:loginPass.value});if(!r.ok)throw Error(r.error);token=r.token;currentUser=r.user;sessionStorage.setItem('chi_token',token);sessionStorage.setItem('chi_user',JSON.stringify(currentUser));enterApp()}catch(e){loginError.textContent=e.message}finally{b.disabled=false;b.textContent='เข้าสู่ระบบ →'}}
+function enterApp(){loginView.classList.add('hidden');appView.classList.remove('hidden');profileName.textContent=currentUser.displayName;profileRole.textContent=currentUser.role==='admin'?'ADMINISTRATOR':'SURVEY OFFICER';avatar.textContent=(currentUser.displayName||'U').charAt(0).toUpperCase();document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',currentUser.role!=='admin'));loadSpreadsheetLink();refreshAll()}
+async function loadSpreadsheetLink(){const link=document.getElementById('sheetLink');link.classList.add('hidden');if(!currentUser||currentUser.role!=='admin')return;try{const r=await api('spreadsheetUrl');if(!r.ok)throw Error(r.error);link.href=r.url;link.classList.remove('hidden')}catch(e){toast(e.message)}}
+async function logout(){try{await api('logout')}catch(e){}sessionStorage.removeItem('chi_token');sessionStorage.removeItem('chi_user');token='';currentUser=null;appView.classList.add('hidden');loginView.classList.remove('hidden');showPublicPage('home')}
+async function refreshAll(){await Promise.all([loadStats(),loadHouseholds()]);if(currentUser.role==='admin')loadUsers()}
+async function loadStats(){
+ try{
+  const r=await api('stats');
+  if(!r.ok)throw Error(r.error);
+  statHouseholds.textContent=r.stats.households;
+  statMembers.textContent=r.stats.members;
+  statCompleted.textContent=r.stats.completed;
+  statDraft.textContent=r.stats.draft;
+  recentList.innerHTML=r.recent.length?r.recent.map(x=>`<div class="user-row"><span>${x.action} · ${x.recordType}<br><small class="muted">${x.actor}</small></span><small class="muted">${new Date(x.timestamp).toLocaleString('th-TH')}</small></div>`).join(''):'ยังไม่มีกิจกรรม';
+  if(chart)chart.destroy();
+  chart=new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:['เสร็จสมบูรณ์','รอดำเนินการ'],datasets:[{data:[r.stats.completed,r.stats.draft],backgroundColor:['#218c82','#e6b56f'],borderWidth:0,hoverOffset:5}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},usePointStyle:true,padding:20}}},cutout:'72%'}});
+  if(r.analytics)renderHealthAnalytics(r.analytics,r.skippedSurveyRecords||0);
+  else showAnalyticsMessage('ยังไม่มีข้อมูลวิเคราะห์จาก API กรุณาอัปเดตและ deploy Code.gs เวอร์ชันใหม่');
+ }catch(e){
+  showAnalyticsMessage(e.message);
+  if(e.message.includes('เซสชัน'))logout();else toast(e.message);
+ }
+}
+function showAnalyticsMessage(message){
+ const note=document.getElementById('analyticsNotice');
+ if(!note)return;
+ note.textContent=message||'';
+ note.classList.toggle('hidden',!message);
+}
+function renderHealthAnalytics(data,skippedSurveyRecords){
+ document.getElementById('analyticsAdultMembers').textContent=data.adultMembers||0;
+ document.getElementById('analyticsDiabetesResponded').textContent=data.diabetes.yes+data.diabetes.no+data.diabetes.other;
+ document.getElementById('analyticsBpResponded').textContent=data.bloodPressure.yes+data.bloodPressure.no+data.bloodPressure.other;
+ document.getElementById('analyticsCancerReported').textContent=data.cancerReported||0;
+ const message=skippedSurveyRecords?`มีแบบสำรวจ ${skippedSurveyRecords} รายการที่อ่านข้อมูลไม่ได้ จึงไม่นำมาคำนวณ`:'';showAnalyticsMessage(message);
+ if(analyticsNcdChart)analyticsNcdChart.destroy();
+ analyticsNcdChart=createAnalyticsBar('analyticsNcdChart',['เบาหวาน','ความดันโลหิต'],[
+  {label:'ได้รับการคัดกรอง',data:[data.diabetes.yes,data.bloodPressure.yes],backgroundColor:'#238c7e'},
+  {label:'ยังไม่ได้รับการคัดกรอง',data:[data.diabetes.no,data.bloodPressure.no],backgroundColor:'#e4b66e'},
+  {label:'คำตอบอื่น',data:[data.diabetes.other,data.bloodPressure.other],backgroundColor:'#8eb9bd'},
+  {label:'ไม่ระบุ',data:[data.diabetes.unreported,data.bloodPressure.unreported],backgroundColor:'#d8e5e2'}
+ ]);
+ if(analyticsBehaviorChart)analyticsBehaviorChart.destroy();
+ analyticsBehaviorChart=createAnalyticsBar('analyticsBehaviorChart',data.behavior.map(x=>x.label),[
+  {label:'ใช่ / มี',data:data.behavior.map(x=>x.yes),backgroundColor:'#238c7e'},
+  {label:'ไม่ใช่ / ไม่มี',data:data.behavior.map(x=>x.no),backgroundColor:'#e4b66e'},
+  {label:'เป็นครั้งคราว / เลิกแล้ว / อื่น',data:data.behavior.map(x=>x.other),backgroundColor:'#8eb9bd'},
+  {label:'ไม่ระบุ',data:data.behavior.map(x=>x.unreported),backgroundColor:'#d8e5e2'}
+ ]);
+}
+function createAnalyticsBar(canvasId,labels,datasets){
+ return new Chart(document.getElementById(canvasId),{type:'bar',data:{labels:labels,datasets:datasets.map(x=>({...x,borderRadius:5,borderSkipped:false,barThickness:18}))},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,beginAtZero:true,ticks:{precision:0,font:{family:'Sarabun'}},grid:{color:'#eaf1ee'}},y:{stacked:true,ticks:{font:{family:'Sarabun'}},grid:{display:false}}},plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},usePointStyle:true,padding:12}},tooltip:{mode:'index',intersect:false}}}});
+}
+async function loadHouseholds(){try{const r=await api('listHouseholds');if(!r.ok)throw Error(r.error);households=r.items;renderHouseholds();renderMap();}catch(e){toast(e.message)}}
+function renderHouseholds(){const q=(householdSearch?.value||'').toLowerCase();const items=households.filter(x=>(x.householdCode+' '+x.collector).toLowerCase().includes(q));householdRows.innerHTML=items.length?items.map(x=>`<tr><td><b>${esc(x.householdCode)}</b></td><td>${esc(x.collector)}</td><td><span class="status ${x.status==='completed'?'done':''}">${x.status==='completed'?'เสร็จสมบูรณ์':'ร่าง'}</span></td><td>${x.updatedAt?new Date(x.updatedAt).toLocaleDateString('th-TH'):'-'}</td><td><button class="btn btn-soft small" onclick="editSurvey('${x.id}')">เปิด / แก้ไข</button> ${currentUser.role==='admin'?`<button class="btn btn-danger small" onclick="removeHousehold('${x.id}')">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่พบข้อมูลครัวเรือน</td></tr>';reportSummary.textContent=`พบข้อมูลครัวเรือน ${households.length} รายการ`}
+async function loadBasicProfiles(query=''){try{const r=await api('listBasicProfiles',{query});if(!r.ok)throw Error(r.error);basicProfiles=r.items||[];renderBasicProfiles()}catch(e){toast(e.message)}}
+function searchBasicProfiles(){clearTimeout(basicProfileSearchTimer);basicProfileSearchTimer=setTimeout(()=>loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim()),250)}
+function renderBasicProfiles(){const items=basicProfiles;const rows=document.getElementById('basicProfileRows');rows.innerHTML=items.length?items.map(x=>`<tr><td>${esc(x.recordNo)}</td><td>${x.citizenId?esc(x.citizenId):'-'}</td><td><b>${esc(x.fullName||'ไม่ระบุชื่อ')}</b></td><td>${esc(x.age??'-')}</td><td>${esc(x.gender||'-')}</td><td>${esc(x.householdRole||'-')}</td><td><button class="btn btn-soft small" data-profile-id="${esc(x.id)}" onclick="editBasicProfile(this.dataset.profileId)">เปิด / แก้ไข</button> ${currentUser&&currentUser.role==='admin'?`<button class="btn btn-danger small" data-profile-id="${esc(x.id)}" onclick="removeBasicProfile(this.dataset.profileId)">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">ไม่พบข้อมูลแบบสำรวจ</td></tr>';document.getElementById('basicProfileSummary').textContent=`พบ ${items.length} รายการ`}
+function newBasicProfile(){editingBasicProfileId='';document.getElementById('basicProfileFormTitle').textContent='เพิ่มแบบสำรวจข้อมูลพื้นฐาน';document.querySelectorAll('#basicProfileEditor input,#basicProfileEditor select,#basicProfileEditor textarea').forEach(el=>{el.value='';if(el.id==='basicAge')el.readOnly=false});document.getElementById('basicLegacyParentNote').classList.add('hidden');document.getElementById('basicBirthDate').max=new Date().toISOString().slice(0,10);document.getElementById('basicRecordNo').placeholder='กำหนดอัตโนมัติเมื่อบันทึก';document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}
+async function editBasicProfile(id){try{const r=await api('getBasicProfile',{id});if(!r.ok)throw Error(r.error);const x=r.record;editingBasicProfileId=x.id;document.getElementById('basicProfileFormTitle').textContent='แก้ไขแบบสำรวจข้อมูลพื้นฐาน';[['basicRecordNo','recordNo'],['basicCitizenId','citizenId'],['basicFullName','fullName'],['basicBirthDate','birthDate'],['basicAge','age'],['basicGender','gender'],['basicMaritalStatus','maritalStatus'],['basicOccupation','occupation'],['basicHouseholdRole','householdRole'],['basicEducation','education'],['basicFamilyPlanning','familyPlanning'],['basicHealthcareRights','healthcareRights'],['basicConditions','conditions'],['basicFatherCitizenId','fatherCitizenId'],['basicMotherCitizenId','motherCitizenId'],['basicMoveType','moveType'],['basicMoveDate','moveDate']].forEach(([element,key])=>{document.getElementById(element).value=x[key]||''});document.getElementById('basicLegacyParentNote').classList.toggle('hidden',!x.parentCitizenId);updateBasicAge();document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}catch(e){toast(e.message)}}
+function updateBasicAge(){const birthDate=document.getElementById('basicBirthDate').value;const ageInput=document.getElementById('basicAge');if(!birthDate){ageInput.readOnly=false;return}const birth=new Date(birthDate+'T00:00:00');if(Number.isNaN(birth.getTime()))return;const today=new Date();let age=today.getFullYear()-birth.getFullYear();if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;ageInput.value=age;ageInput.readOnly=true}
+function cancelBasicProfile(){document.getElementById('basicProfileEditor').classList.add('hidden');document.getElementById('basicProfilesList').classList.remove('hidden');editingBasicProfileId=''}
+async function saveBasicProfile(){const value=id=>document.getElementById(id).value.trim();const citizenId=value('basicCitizenId'),fatherCitizenId=value('basicFatherCitizenId'),motherCitizenId=value('basicMotherCitizenId');if(citizenId&&!/^\d{13}$/.test(citizenId)){toast('เลขประจำตัวประชาชนต้องเป็นตัวเลข 13 หลัก');return}if(fatherCitizenId&&!/^\d{13}$/.test(fatherCitizenId)){toast('เลขประจำตัวบิดาต้องเป็นตัวเลข 13 หลัก');return}if(motherCitizenId&&!/^\d{13}$/.test(motherCitizenId)){toast('เลขประจำตัวมารดาต้องเป็นตัวเลข 13 หลัก');return}const record={id:editingBasicProfileId,citizenId,fullName:value('basicFullName'),birthDate:value('basicBirthDate'),age:value('basicAge'),gender:value('basicGender'),maritalStatus:value('basicMaritalStatus'),occupation:value('basicOccupation'),householdRole:value('basicHouseholdRole'),education:value('basicEducation'),familyPlanning:value('basicFamilyPlanning'),healthcareRights:value('basicHealthcareRights'),conditions:value('basicConditions'),fatherCitizenId,motherCitizenId,moveType:value('basicMoveType'),moveDate:value('basicMoveDate')};if(!Object.keys(record).some(key=>key!=='id'&&String(record[key]??'').trim()!=='')){toast('กรุณากรอกข้อมูลอย่างน้อย 1 ช่องก่อนบันทึก');return}try{const r=await api('saveBasicProfile',{record});if(!r.ok)throw Error(r.error);toast(r.message||'บันทึกข้อมูลเรียบร้อย');cancelBasicProfile();await loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}catch(e){toast(e.message)}}
+async function removeBasicProfile(id){const item=basicProfiles.find(x=>String(x.id)===String(id));if(!item||!confirm(`ยืนยันการลบข้อมูลของ ${item.fullName||'รายการนี้'}?`))return;try{const r=await api('deleteBasicProfile',{id});if(!r.ok)throw Error(r.error);toast('ลบข้อมูลเรียบร้อย');await loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}catch(e){toast(e.message)}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));const names={dashboard:'ภาพรวมระบบ',analytics:'Dashboard NCD และพฤติกรรม',households:'ทะเบียนครัวเรือน',basicProfiles:'แบบสำรวจข้อมูลพื้นฐาน',survey:'แบบสำรวจสุขภาพ',map:'แผนที่ครัวเรือน',reports:'รายงานและส่งออก',users:'จัดการผู้ใช้งาน',settings:'ตั้งค่าบัญชี'};pageTitle.textContent=names[p];crumb.textContent=p.toUpperCase();const addButton=document.getElementById('headerAddButton');if(p==='basicProfiles'){addButton.textContent='＋ เพิ่มข้อมูลพื้นฐาน';addButton.onclick=newBasicProfile}else{addButton.textContent='＋ เพิ่มแบบสำรวจ';addButton.onclick=newSurvey}if(p==='users')loadUsers();if(p==='basicProfiles')loadBasicProfiles();if(p==='dashboard'||p==='analytics')loadStats();if(p==='map'){initializeMap();renderMap()}}
+function newSurvey(){survey={id:'',householdCode:'',members:[]};tabIndex=0;buildForm();showPage('survey')}
+async function editSurvey(id){try{const r=await api('getHousehold',{id});if(!r.ok)throw Error(r.error);survey=r.record;survey.id=id;tabIndex=0;buildForm();showPage('survey')}catch(e){toast(e.message)}}
+function buildForm(){const tabStickers=['🏠','👨‍👩‍👧','🌿','🩺','🥗','🏥'];formTabs.innerHTML=sections.map((s,i)=>`<button type="button" class="tab ${i===tabIndex?'active':''}" aria-current="${i===tabIndex?'step':'false'}" onclick="goTab(${i})"><span class="tab-sticker" aria-hidden="true">${tabStickers[i]}</span><span class="tab-label">${s.title}</span></button>`).join('');formBody.innerHTML=sections.map((s,i)=>`<div class="form-section ${i===tabIndex?'active':''}" id="sec-${i}">${s.html}</div>`).join('');sections.forEach(s=>{const obj=survey[s.id]||{};Object.entries(obj).forEach(([k,v])=>setValue(k,v))});setValue('householdCode',survey.householdCode);setValue('collector',survey.collector||currentUser.displayName);setValue('latitude',survey.latitude);setValue('longitude',survey.longitude);setValue('recordStatus',survey.status||'draft');renderMembers();renderHealthMembers();renderBehaviorMembers();updateFooter()}
+function setValue(id,v){const el=document.getElementById(id);if(!el||v===undefined||v===null)return;if(el.type==='checkbox')el.checked=!!v;else if(el.tagName==='SELECT'||el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.value=v}
+function goTab(i){tabIndex=Math.max(0,Math.min(sections.length-1,i));if(tabIndex===3)renderHealthMembers();document.querySelectorAll('.form-section').forEach((x,j)=>x.classList.toggle('active',j===tabIndex));document.querySelectorAll('#formTabs .tab').forEach((x,j)=>{const active=j===tabIndex;x.classList.toggle('active',active);x.setAttribute('aria-current',active?'step':'false')});updateFooter()}
+function updateFooter(){document.getElementById('nextBtn').textContent=tabIndex===sections.length-1?'✓ บันทึกข้อมูล':'ถัดไป →'}
+function nextTab(){if(tabIndex===sections.length-1)saveSurvey(true);else{captureCurrent();goTab(tabIndex+1)}}
+function prevTab(){if(tabIndex>0){captureCurrent();goTab(tabIndex-1)}}
+function captureCurrent(){const s=sections[tabIndex],obj={};document.querySelectorAll(`#sec-${tabIndex} input,#sec-${tabIndex} select,#sec-${tabIndex} textarea`).forEach(el=>{if(!el.id)return;if(el.type==='checkbox')return;obj[el.id]=el.value});document.querySelectorAll(`#sec-${tabIndex} input[type=checkbox]`).forEach(el=>{const key=el.name;obj[key]=[...document.querySelectorAll(`#sec-${tabIndex} input[name="${key}"]:checked`)].map(x=>x.value)});survey[s.id]=obj;if(tabIndex===0){survey.householdCode=obj.householdCode;survey.collector=obj.collector}if(tabIndex===5){survey.latitude=obj.latitude||survey.latitude;survey.longitude=obj.longitude||survey.longitude;survey.status=obj.recordStatus||'draft'}}
+function addMember(){captureCurrent();survey.members=survey.members||[];survey.members.push({name:'',gender:'',age:'',householdRole:'',marital:'',education:'',occupation:'',insurance:''});renderMembers()}
+function renderMembers(){const el=document.getElementById('membersContainer');if(!el)return;const a=survey.members||[];el.innerHTML=a.map((m,i)=>`<div class="member-card"><div class="member-head"><strong>สมาชิกคนที่ ${i+1}</strong><button class="btn btn-danger small" onclick="removeMember(${i})">ลบ</button></div><div class="form-grid">${memberInput(i,'name','ชื่อ-นามสกุล')}${memberSelect(i,'gender','เพศ',['ชาย','หญิง','อื่น ๆ'])}${memberInput(i,'age','อายุ (ปี)','number')}${memberSelect(i,'householdRole','สถานะในครัวเรือน',['1 หัวหน้าครัวเรือน','2 คู่สมรส','3 บุตร','4 บิดา/มารดา','5 อื่น ๆ'])}${memberSelect(i,'marital','สถานภาพสมรส',['1 โสด','2 สมรส','3 หม้าย','4 หย่า/แยกกันอยู่'])}${memberSelect(i,'education','ระดับการศึกษา',['1 ไม่ได้เรียน','2 ประถม','3 มัธยมต้น','4 มัธยมปลาย/ปวช.','5 ปวส./อนุปริญญา','6 ปริญญาตรีขึ้นไป'])}${memberInput(i,'occupation','อาชีพ')}${memberSelect(i,'insurance','สิทธิการรักษา',['1 บัตรทอง (UC)','2 ประกันสังคม','3 ข้าราชการ','4 ไม่มีสิทธิ','5 อื่น ๆ'])}</div></div>`).join('')||'<div class="empty">ยังไม่มีสมาชิก กดเพิ่มสมาชิกเพื่อเริ่มต้น</div>'}
+function memberInput(i,k,label,type='text'){return `<div class="field"><label>${label}</label><input data-member="${i}" data-key="${k}" type="${type}" value="${esc((survey.members[i]||{})[k]||'')}" onchange="survey.members[${i}]['${k}']=this.value"></div>`}
+function memberSelect(i,k,label,opts){return `<div class="field"><label>${label}</label><select data-member="${i}" data-key="${k}" onchange="survey.members[${i}]['${k}']=this.value"><option value="">เลือก</option>${opts.map(o=>`<option ${survey.members[i][k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`}
+function removeMember(i){survey.members.splice(i,1);renderMembers();renderHealthMembers();renderBehaviorMembers()}
+function renderHealthMembersLegacy(){const el=document.getElementById('healthMembers');if(!el)return;el.innerHTML=(survey.members||[]).map((m,i)=>`<div class="member-card"><strong>สุขภาพสมาชิกคนที่ ${i+1} · ${esc(m.name||'ไม่ระบุชื่อ')}</strong><div class="form-grid">
+ ${selectFieldInline(i,'chronic','โรคประจำตัว',['เบาหวาน','ความดันโลหิตสูง','ไขมันในเลือดสูง','โรคหัวใจ','โรคไตเรื้อรัง','หลอดเลือดสมอง','COPD/หืดหอบ','วัณโรค','มะเร็ง','ข้อเสื่อม/ปวดหลัง','โรคเก๊าท์','สมองเสื่อม','ไม่มีโรคประจำตัว','อื่น ๆ'])}
+ ${selectFieldInline(i,'treatment','กำลังรับการรักษา',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'medication','รับประทานยาต่อเนื่อง',['ใช่','ไม่ใช'])}${selectFieldInline(i,'acute6m','ป่วยเฉียบพลัน 6 เดือนที่ผ่านมา',['ใช่','ไม่ใช'])}${selectFieldInline(i,'hospital1y','เข้ารับการรักษาในโรงพยาบาล 1 ปีที่ผ่านมา',['ใช่','ไม่ใช'])}${fieldInline(i,'disability','ความพิการ (ระบุประเภท)')}${selectFieldInline(i,'stress','รู้สึกเครียดมาก',['ใช่','ไม่ใช'])}
+ ${fieldInline(i,'weight','น้ำหนัก (กก.)','number')}${fieldInline(i,'height','ส่วนสูง (ซม.)','number')}${fieldInline(i,'waist','รอบเอว (ซม.)','number')}${selectFieldInline(i,'diabetesScreen','คัดกรองเบาหวานใน 1 ปีที่ผ่านมา',['ใช่','ไม่ใช'])}${fieldInline(i,'glucose','ผลน้ำตาล (mg/dL)','number')}${selectFieldInline(i,'bpScreen','คัดกรองความดันใน 1 ปีที่ผ่านมา',['ใช่','ไม่ใช'])}${fieldInline(i,'bpResult','ผลความดัน (mmHg)')}${fieldInline(i,'cancerScreen','คัดกรองมะเร็ง (ระบุชนิด)')}
+ </div></div>`).join('')||'<div class="notice">กรุณาเพิ่มสมาชิกในส่วนที่ 2 ก่อน จึงจะบันทึกข้อมูลสุขภาพรายบุคคลได้</div>'}
+function renderHealthMembers(){const el=document.getElementById('healthMembers');if(!el)return;const options=['เบาหวาน','ความดันโลหิตสูง','ไขมันในเลือดสูง','โรคหัวใจ','โรคไตเรื้อรัง','หลอดเลือดสมอง','COPD/หืดหอบ','วัณโรค','มะเร็ง','ข้อเสื่อม/ปวดหลัง','โรคเก๊าท์','สมองเสื่อม','ไม่มีโรคประจำตัว','อื่น ๆ'];el.innerHTML=(survey.members||[]).map((m,i)=>{const conditions=Array.isArray(m.chronic)?m.chronic:m.chronic?[m.chronic]:[];return `<div class="member-card"><strong>สุขภาพสมาชิกคนที่ ${i+1} · ${esc(m.name||'ไม่ระบุชื่อ')}</strong><h4>4.1 ประวัติสุขภาพทั่วไป</h4><div class="form-grid">
+ ${memberCheckField(i,'chronic','โรคประจำตัว (เลือกได้มากกว่า 1 ข้อ)',options)}
+ ${conditions.includes('อื่น ๆ')?fieldInline(i,'chronicOther','โรคประจำตัวอื่น ๆ ระบุ'):''}
+ ${conditions.includes('มะเร็ง')?fieldInline(i,'chronicCancerType','ชนิดของมะเร็ง'):''}
+ ${selectFieldInline(i,'treatment','กำลังรับการรักษาอยู่',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'medication','รับประทานยาต่อเนื่อง',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'acute6m','ป่วยเฉียบพลัน 6 เดือนที่ผ่านมา',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'hospital1y','เคยเข้ารับการรักษาในโรงพยาบาล 1 ปีที่ผ่านมา',['ใช่','ไม่ใช่'])}${fieldInline(i,'disability','ความพิการ (ระบุประเภท)')}${selectFieldInline(i,'stress','สุขภาพจิต: รู้สึกเครียดมาก',['ใช่','ไม่ใช'])}
+ </div>${Number(m.age)>=15?`<h4>4.2 การคัดกรองโรคไม่ติดต่อเรื้อรัง (NCD Screening) สำหรับอายุ 15 ปีขึ้นไป</h4><div class="form-grid">
+ ${fieldInline(i,'weight','น้ำหนัก (กิโลกรัม)','number')}${fieldInline(i,'height','ส่วนสูง (เซนติเมตร)','number')}${fieldInline(i,'waist','รอบเอว (เซนติเมตร)','number')}
+ ${selectFieldInline(i,'diabetesScreen','ได้รับการคัดกรองเบาหวานใน 1 ปีที่ผ่านมา',['ใช่','ไม่ใช่'])}${fieldInline(i,'glucose','ผลน้ำตาล (mg/dL) ถ้าทราบ','number')}
+ ${selectFieldInline(i,'bpScreen','ได้รับการคัดกรองความดันโลหิตใน 1 ปีที่ผ่านมา',['ใช่','ไม่ใช่'])}${fieldInline(i,'bpResult','ผลความดัน (mmHg) ถ้าทราบ')}
+ ${fieldInline(i,'cancerScreen','ได้รับการคัดกรองมะเร็ง (ระบุชนิด ถ้ามี)')}
+ </div>`:''}</div>`}).join('')||'<div class="notice">กรุณาเพิ่มสมาชิกในส่วนที่ 2 ก่อน จึงจะบันทึกข้อมูลสุขภาพรายบุคคลได้</div>'}
+function memberCheckField(i,key,label,options){const stored=survey.members[i][key],selected=Array.isArray(stored)?stored:stored?[stored]:[];return `<div class="field full"><label>${label}</label><div class="check-grid">${options.map(option=>`<label class="check"><input type="checkbox" ${selected.includes(option)?'checked':''} onchange="updateMemberChronic(${i},'${option}',this.checked)"><span>${option}</span></label>`).join('')}</div></div>`}
+function updateMemberChronic(i,value,checked){const member=survey.members[i],stored=member.chronic;let selected=Array.isArray(stored)?stored:stored?[stored]:[];if(value==='ไม่มีโรคประจำตัว'&&checked)selected=['ไม่มีโรคประจำตัว'];else if(checked)selected=[...selected.filter(x=>x!=='ไม่มีโรคประจำตัว'),value];else selected=selected.filter(x=>x!==value);member.chronic=selected;renderHealthMembers()}
+function fieldInline(i,k,l,t='text'){return `<div class="field"><label>${l}</label><input value="${esc((survey.members[i]||{})[k]||'')}" onchange="survey.members[${i}]['${k}']=this.value" type="${t}"></div>`}
+function selectFieldInline(i,k,l,opts){return `<div class="field"><label>${l}</label><select onchange="survey.members[${i}]['${k}']=this.value"><option value="">เลือก</option>${opts.map(o=>`<option ${survey.members[i][k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`}
+function renderBehaviorMembers(){const el=document.getElementById('behaviorMembers');if(!el)return;el.innerHTML=(survey.members||[]).map((m,i)=>Number(m.age)>=15?`<div class="member-card"><strong>พฤติกรรมสุขภาพ · ${esc(m.name||'สมาชิกคนที่ '+(i+1))}</strong><div class="form-grid">${selectFieldInline(i,'tobacco','สูบบุหรี่/ยาสูบ',['ใช่','ไม่ใช่','เคยสูบแต่เลิกแล้ว'])}${fieldInline(i,'cigarettes','จำนวนมวนต่อวัน','number')}${selectFieldInline(i,'alcohol','ดื่มแอลกอฮอล์',['ใช่','ไม่ใช่','เป็นครั้งคราว'])}${selectFieldInline(i,'exercise','ออกกำลังกาย ≥30 นาที/ครั้ง ≥3 ครั้ง/สัปดาห์',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'fruitVeg','รับประทานผักและผลไม้ทุกวัน',['ใช่','ไม่ใช่'])}${selectFieldInline(i,'annualCheck','ตรวจสุขภาพประจำปี',['ใช่','ไม่ใช'])}</div></div>`:'').join('')||'<div class="notice">ส่วนนี้กรอกสำหรับสมาชิกอายุ 15 ปีขึ้นไป กรุณาตรวจสอบอายุสมาชิกในส่วนที่ 2</div>'}
+function collectAll(){captureCurrent();return survey}
+async function saveSurvey(completed){try{const rcd=collectAll();if(!rcd.householdCode)throw Error('กรุณาระบุรหัสครัวเรือนในส่วนที่ 1');if(completed)rcd.status='completed';else rcd.status=rcd.status||'draft';const r=await api('saveHousehold',{record:rcd});if(!r.ok)throw Error(r.error);survey.id=r.id;toast('บันทึกข้อมูลเรียบร้อย');await refreshAll();if(completed)showPage('households')}catch(e){toast(e.message)}}
+async function removeHousehold(id){if(!confirm('ยืนยันลบข้อมูลครัวเรือนนี้? การลบไม่สามารถย้อนกลับได้'))return;try{const r=await api('deleteHousehold',{id});if(!r.ok)throw Error(r.error);toast('ลบข้อมูลแล้ว');refreshAll()}catch(e){toast(e.message)}}
+function getGPS(){if(!navigator.geolocation)return toast('อุปกรณ์ไม่รองรับ GPS');navigator.geolocation.getCurrentPosition(p=>{latitude.value=p.coords.latitude;longitude.value=p.coords.longitude;toast('บันทึกพิกัดแล้ว')},e=>toast('ไม่สามารถรับพิกัดได้: '+e.message),{enableHighAccuracy:true,timeout:12000})}
+function initializeMap(){if(mapInitialized)return;mapInitialized=true;updateMapFrame()}
+function updateMapFrame(){const frame=document.getElementById('householdMap');if(!frame)return;frame.src=`https://maps.google.com/maps?q=${encodeURIComponent(mapTarget.query)}&z=${mapZoom}&output=embed`;document.getElementById('mapLocationTitle').textContent=mapTarget.title;document.getElementById('mapLocationDetail').textContent=mapTarget.detail;document.getElementById('mapZoomLabel').textContent=`ระดับ ${mapZoom}`}
+function zoomMap(delta){mapZoom=Math.max(5,Math.min(20,mapZoom+delta));updateMapFrame()}
+function showCommunityMap(){mapTarget={query:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};mapZoom=13;updateMapFrame()}
+function validHouseholdCoordinates(item){if(!item||item.latitude===null||item.latitude===undefined||item.longitude===null||item.longitude===undefined||String(item.latitude).trim()===''||String(item.longitude).trim()==='')return false;const lat=Number(item.latitude),lng=Number(item.longitude);return Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180}
+function focusHouseholdMap(item){if(!item||!validHouseholdCoordinates(item)){toast('พิกัด GPS ของครัวเรือนนี้ไม่ถูกต้อง');return}mapTarget={query:`${Number(item.latitude)},${Number(item.longitude)}`,title:`ครัวเรือน ${item.householdCode||''}`,detail:`พิกัด ${item.latitude}, ${item.longitude}`};mapZoom=17;updateMapFrame()}
+function renderMap(){if(!mapInitialized)return;const points=households.filter(validHouseholdCoordinates);const list=document.getElementById('mapList');list.innerHTML=points.length?points.map(x=>`<div class="user-row"><span><b>${esc(x.householdCode||'ไม่ระบุรหัส')}</b><br><small class="muted">${esc(x.latitude)}, ${esc(x.longitude)}</small></span><span class="toolbar"><button class="btn btn-soft small" data-household-id="${esc(x.id)}" onclick="focusHouseholdMap(households.find(item=>String(item.id)===this.dataset.householdId))">แสดงบนแผนที่</button><a class="btn btn-line small" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(x.latitude+','+x.longitude)}">เปิด Google Maps ↗</a></span></div>`).join(''):'<div class="empty">ยังไม่มีครัวเรือนที่บันทึกพิกัด GPS</div>'}
+function exportCSV(){const cols=['householdCode','collector','status','latitude','longitude','updatedAt'];const rows=[cols,...households.map(x=>cols.map(k=>x[k]??''))];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='community_households.csv';a.click();URL.revokeObjectURL(a.href)}
+async function loadUsers(){try{const r=await api('listUsers');if(!r.ok)throw Error(r.error);usersList.innerHTML=r.items.map(u=>`<div class="user-row"><span><b>${esc(u.displayName)}</b><br><small class="muted">${esc(u.username)} · ${u.role}</small></span><button class="btn ${u.active?'btn-line':'btn-soft'} small" onclick="toggleUser('${u.id}',${!u.active})">${u.active?'เปิดใช้งาน':'ปิดใช้งาน'}</button></div>`).join('')}catch(e){usersList.textContent=e.message}}
+async function createUser(){try{const r=await api('createUser',{user:{username:newUsername.value,displayName:newDisplay.value,password:newPassword.value,role:newRole.value}});if(!r.ok)throw Error(r.error);toast('สร้างบัญชีเรียบร้อย');newUsername.value=newDisplay.value=newPassword.value='';loadUsers()}catch(e){toast(e.message)}}
+async function toggleUser(userId,active){try{const r=await api('setUserActive',{userId,active});if(!r.ok)throw Error(r.error);loadUsers()}catch(e){toast(e.message)}}
+async function changePassword(){try{const r=await api('changePassword',{currentPassword:currentPassword.value,newPassword:newPasswordChange.value});if(!r.ok)throw Error(r.error);toast('เปลี่ยนรหัสผ่านเรียบร้อย');currentPassword.value=newPasswordChange.value=''}catch(e){toast(e.message)}}
+</script></body></html>

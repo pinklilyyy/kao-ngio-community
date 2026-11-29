@@ -17,7 +17,7 @@
 1. Apps Script → Deploy → New deployment → Web app.
 2. Execute as: **Me**.
 3. Who has access: choose the narrowest option that permits the GitHub Pages frontend to reach the web app. Data actions require an app login; never remove the backend session checks or make the spreadsheet itself public.
-4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after running setup so the new basic-profile fields and save rules are available.
+4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. Run setup first only when a schema change requires it; the map markers do not add spreadsheet columns.
 5. Confirm `API_URL` in `index.html` points to this deployment's `/exec` URL. Update it if you created a new Apps Script project or deployment.
 6. Test login and save using a non-sensitive test record first.
 
@@ -37,7 +37,7 @@
 - Households: one row per household; full survey JSON is stored in `payload`.
 - Members: normalized member index linked to household ID; member details are also included in household payload.
 - BasicProfiles: separate personal-information survey records. Citizen IDs, including the separate father and mother IDs, are stored as text to preserve leading zeroes; search results mask the person's ID and full details are loaded only when opening a record. All fields are optional, but at least one field must contain a value to save. Existing `parentCitizenId` data remains untouched until its owner is confirmed.
-- Household map: embeds Google Maps centered on Tambon Kao Ngio, Phon District, Khon Kaen Province. Zoom controls adjust the embedded map; choosing a household location sends its GPS coordinates to Google Maps.
+- Household map: uses Leaflet with OpenStreetMap tiles, centered on Tambon Kao Ngio, Phon District, Khon Kaen Province. Geocoded households appear as map markers; completed surveys use a house sticker with icons for recorded chronic conditions. Disease categories are returned only for completed records and rendered in the browser. Opening a location in Google Maps sends that household's GPS coordinates to Google.
 - NCD and behavior dashboard: aggregates answers for members aged 15 and older. Blank responses are shown separately from “no”; charts are descriptive summaries, not diagnoses.
 - AuditLogs: login, create, update, delete and password-change events.
 
@@ -47,6 +47,7 @@ This package is a functional foundation, not a certification of PDPA compliance 
 - Offline mode with background synchronization is not enabled in this initial package. Do not enter identifiable health data while disconnected. Add a reviewed encrypted local queue and conflict-resolution strategy before claiming offline capability.
 - The included export is a basic household register CSV, not a full sensitive health-data export.
 - GPS requires browser permission and HTTPS.
+- OpenStreetMap receives map-tile requests for the area being viewed. Household disease categories are rendered locally and are not included in tile requests; opening Google Maps from a household listing sends that household's coordinates to Google.
 - Apply least-privilege sharing to the spreadsheet and Apps Script project. Do not share the raw spreadsheet with survey staff unless necessary.
 - Add retention rules, consent/notice workflow, breach response, access review, backup/restore testing, and a formal PDPA impact assessment before production.
 - Validate all survey fields and role permissions with representative staff. The original paper form has some free-text/other fields and multi-select details that should be checked against the official approved questionnaire before field deployment.

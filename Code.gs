@@ -194,8 +194,32 @@ function listHouseholds_(user, query) {
   const q = String(query).toLowerCase();
   const items = rows_('Households').filter(x => !q || String(x.householdCode).toLowerCase().includes(q) || String(x.collector).toLowerCase().includes(q))
     .sort((a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
-    .map(x => ({id:x.id,householdCode:x.householdCode,collector:x.collector,status:x.status,latitude:x.latitude,longitude:x.longitude,updatedAt:x.updatedAt}));
+    .map(x => {
+      const health = x.status === 'completed' ? householdDiseaseMarkers_(x.payload) : {diseases:[],error:false};
+      return {id:x.id,householdCode:x.householdCode,collector:x.collector,status:x.status,latitude:x.latitude,longitude:x.longitude,updatedAt:x.updatedAt,diseases:health.diseases,diseaseDataError:health.error};
+    });
   return {ok:true,items:items};
+}
+function householdDiseaseMarkers_(payload) {
+  let record;
+  try { record = JSON.parse(payload || '{}'); }
+  catch(e) { return {diseases:[],error:true}; }
+  if (!record || typeof record !== 'object' || Array.isArray(record) ||
+      record.members !== undefined && !Array.isArray(record.members)) {
+    return {diseases:[],error:true};
+  }
+  const allowed = ['เบาหวาน','ความดันโลหิตสูง','ไขมันในเลือดสูง','โรคหัวใจ','โรคไตเรื้อรัง',
+    'หลอดเลือดสมอง','COPD/หืดหอบ','วัณโรค','มะเร็ง','ข้อเสื่อม/ปวดหลัง','โรคเก๊าท์','สมองเสื่อม','อื่น ๆ'];
+  const found = {};
+  (record.members || []).forEach(member => {
+    if (!member || typeof member !== 'object' || Array.isArray(member)) return;
+    const conditions = Array.isArray(member.chronic) ? member.chronic : member.chronic ? [member.chronic] : [];
+    conditions.forEach(condition => {
+      const disease = String(condition || '').trim();
+      if (allowed.indexOf(disease) !== -1) found[disease] = true;
+    });
+  });
+  return {diseases:Object.keys(found),error:false};
 }
 function getHousehold_(user, id) {
   const x = rows_('Households').find(r => String(r.id) === String(id));

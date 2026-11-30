@@ -11,13 +11,13 @@
 2. In Apps Script project settings, add a Script property named `SPREADSHEET_ID` and set its value to the ID from the sheet URL (`/spreadsheets/d/THIS_IS_THE_ID/edit`). Keep the ID out of source files and GitHub.
 3. Paste `Code.gs` into the Apps Script project and save.
 4. Add a temporary Script Property named `INITIAL_ADMIN_PASSWORD` with a unique value of at least 12 characters, then run `initializeSystem()` once from the Apps Script editor. The helper removes the property after successful setup. On a new spreadsheet, this creates the initial `admin` account with that password. Never put the password in source code or share it in chat.
-5. To apply a schema update to an existing spreadsheet, set a temporary `INITIAL_ADMIN_PASSWORD` value and run `initializeSystem()`; existing user accounts and passwords are not replaced. For an existing `BasicProfiles` sheet with the previous header, setup appends `fatherCitizenId` and `motherCitizenId` without deleting or moving existing data. The old `parentCitizenId` value is retained and is never guessed as the father's or mother's ID.
+5. To create only the basic-profile sheets immediately, select and run `initializeBasicProfiles()` in Apps Script; it is safe to run again and does not change user accounts. The feature also creates a missing `BasicProfiles` sheet (and its audit sheet when saving or deleting) on first authenticated use. If it finds the recognized older `BasicProfiles` header, it appends `fatherCitizenId` and `motherCitizenId` without deleting or moving existing data. The old `parentCitizenId` value is retained and is never guessed as the father's or mother's ID. Unexpected sheet headers are not overwritten; an administrator must review them.
 
 ## 2. Deploy backend
 1. Apps Script → Deploy → New deployment → Web app.
 2. Execute as: **Me**.
 3. Who has access: choose the narrowest option that permits the GitHub Pages frontend to reach the web app. Data actions require an app login; never remove the backend session checks or make the spreadsheet itself public.
-4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. The NCD dashboard requires API `version: "2.0"` from `stats`; no spreadsheet schema change or setup rerun is needed. Run setup only when a schema change requires it.
+4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. The NCD dashboard requires API `version: "2.0"` from `stats`; no spreadsheet schema change or setup rerun is needed. Basic-profile sheet recovery also requires deploying the updated `Code.gs`.
 5. Confirm `API_URL` in `index.html` points to this deployment's `/exec` URL. Update it if you created a new Apps Script project or deployment.
 6. Test login and save using a non-sensitive test record first.
 

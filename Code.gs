@@ -95,6 +95,49 @@ function sheet_(name) {
   if (!s) throw new Error('ไม่พบชีต ' + name + ' กรุณารัน setupApp ก่อน');
   return s;
 }
+function ensureBasicProfileSheets_(includeAudit) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const ss = ss_();
+    ['BasicProfiles'].concat(includeAudit ? ['AuditLogs'] : []).forEach(name => {
+      const headers = TABLES[name];
+      let sh = ss.getSheetByName(name);
+      if (!sh) {
+        sh = ss.insertSheet(name);
+        sh.appendRow(headers);
+      } else if (sh.getLastRow() === 0) {
+        sh.appendRow(headers);
+      } else {
+        const first = sh.getRange(1,1,1,Math.max(sh.getLastColumn(),1)).getValues()[0];
+        const current = first.join('|');
+        if (current !== headers.join('|')) {
+          if (sh.getLastRow() === 1 && first.every(value => !value)) {
+            sh.clear();
+            sh.appendRow(headers);
+          } else if (name === 'BasicProfiles' &&
+                     current === TABLES.BasicProfiles.slice(0,-2).join('|')) {
+            sh.getRange(1,first.length+1,1,2).setValues([TABLES.BasicProfiles.slice(-2)]);
+          } else {
+            throw new Error('โครงสร้างชีต ' + name + ' ไม่ตรงกับระบบ กรุณาให้ผู้ดูแลตรวจสอบก่อนแก้ไข');
+          }
+        }
+      }
+      sh.setFrozenRows(1);
+      sh.getRange(1,1,1,headers.length).setFontWeight('bold').setBackground('#172B3A').setFontColor('#FFFFFF');
+      if (name === 'BasicProfiles') {
+        const dataRows = Math.max(1, sh.getMaxRows() - 1);
+        ['citizenId','birthDate','parentCitizenId','moveDate','fatherCitizenId','motherCitizenId']
+          .forEach(column => {
+            const index = headers.indexOf(column);
+            if (index !== -1) sh.getRange(2,index+1,dataRows,1).setNumberFormat('@');
+          });
+      }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
 function isInitialized_() {
   const users = ss_().getSheetByName('Users');
   return !!users && users.getLastRow() > 1;
@@ -105,6 +148,10 @@ function setupStatus_() {
     return {ok:true,configured:false,initialized:false};
   }
   return {ok:true,configured:true,initialized:isInitialized_()};
+}
+function initializeBasicProfiles() {
+  ensureBasicProfileSheets_(true);
+  return {ok:true,message:'เตรียมชีตแบบสำรวจข้อมูลพื้นฐานเรียบร้อย'};
 }
 function initializeSystem() {
   const properties = PropertiesService.getScriptProperties();
@@ -274,6 +321,7 @@ function deleteHousehold_(user, id) {
   return {ok:true};
 }
 function listBasicProfiles_(user, query) {
+  ensureBasicProfileSheets_(false);
   const q = String(query || '').trim().toLowerCase();
   const items = rows_('BasicProfiles').filter(x =>
     !q || String(x.recordNo).toLowerCase().includes(q) ||
@@ -287,6 +335,7 @@ function listBasicProfiles_(user, query) {
   return {ok:true,items:items};
 }
 function getBasicProfile_(user, id) {
+  ensureBasicProfileSheets_(false);
   const record = rows_('BasicProfiles').find(x => String(x.id) === String(id));
   if (!record) throw new Error('ไม่พบข้อมูลแบบสำรวจพื้นฐาน');
   return {ok:true,record:record};
@@ -332,6 +381,7 @@ function saveBasicProfile_(user, record) {
     record.healthcareRights,record.conditions,fatherCitizenId,motherCitizenId,moveType,moveDate]
     .some(value => value !== undefined && value !== null && String(value).trim() !== '');
   if (!hasAnyValue) throw new Error('กรุณากรอกข้อมูลอย่างน้อย 1 ช่องก่อนบันทึก');
+  ensureBasicProfileSheets_(true);
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
@@ -360,12 +410,19 @@ function saveBasicProfile_(user, record) {
 }
 function deleteBasicProfile_(user, id) {
   adminOnly_(user);
-  const sh = sheet_('BasicProfiles'), values = sh.getDataRange().getValues();
-  let found = false;
-  for (let r=1;r<values.length;r++) if (String(values[r][0]) === String(id)) { sh.deleteRow(r+1); found = true; break; }
-  if (!found) throw new Error('ไม่พบข้อมูลที่ต้องการลบ');
-  audit_(user,'DELETE','BASIC_PROFILE',id,'ลบแบบสำรวจข้อมูลพื้นฐาน');
-  return {ok:true};
+  ensureBasicProfileSheets_(true);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = sheet_('BasicProfiles'), values = sh.getDataRange().getValues();
+    let found = false;
+    for (let r=1;r<values.length;r++) if (String(values[r][0]) === String(id)) { sh.deleteRow(r+1); found = true; break; }
+    if (!found) throw new Error('ไม่พบข้อมูลที่ต้องการลบ');
+    audit_(user,'DELETE','BASIC_PROFILE',id,'ลบแบบสำรวจข้อมูลพื้นฐาน');
+    return {ok:true};
+  } finally {
+    lock.releaseLock();
+  }
 }
 function stats_(user) {
   const hh = rows_('Households');

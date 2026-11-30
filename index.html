@@ -310,6 +310,7 @@ tbody tr:hover{background:#f2faf6}
  <div id="basicProfilesList" class="card">
   <div class="section-head" style="margin-top:0"><div><h3>แบบสำรวจข้อมูลพื้นฐาน</h3><p>ทะเบียนข้อมูลส่วนบุคคลและข้อมูลครัวเรือน</p></div><div class="toolbar"><input id="basicProfileSearch" class="search" placeholder="ค้นหาลำดับ เลขประจำตัว หรือชื่อ-สกุล" oninput="searchBasicProfiles()"><button class="btn btn-primary" onclick="newBasicProfile()">＋ เพิ่มข้อมูล</button></div></div>
   <div class="notice">ข้อมูลเลขประจำตัวและสุขภาพเป็นข้อมูลส่วนบุคคลอ่อนไหว โปรดบันทึกเมื่อได้รับอนุญาต และจำกัดการเข้าถึงเฉพาะผู้เกี่ยวข้อง</div>
+  <div id="basicProfileError" class="notice hidden" role="alert"></div>
   <div class="table-wrap"><table><thead><tr><th>ลำดับ</th><th>เลขประจำตัวประชาชน</th><th>ชื่อ-สกุล</th><th>อายุ</th><th>เพศ</th><th>สถานะในบ้าน</th><th>จัดการ</th></tr></thead><tbody id="basicProfileRows"><tr><td colspan="7" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
   <p id="basicProfileSummary" class="muted small"></p>
  </div>
@@ -336,7 +337,7 @@ tbody tr:hover{background:#f2faf6}
    <div class="field"><label for="basicMoveType">16. ประเภทการย้าย</label><select id="basicMoveType"><option value="">เลือก</option><option>ย้ายเข้า</option><option>ย้ายออก</option><option>ไม่เกี่ยวข้อง</option></select></div>
    <div class="field"><label for="basicMoveDate">วันเดือนปีย้ายเข้า/ย้ายออก</label><input id="basicMoveDate" type="date"></div>
   </div>
-  <div class="form-footer"><span class="small muted">กรอกข้อมูลอย่างน้อย 1 ช่อง สามารถเว้นช่องอื่นได้</span><div class="toolbar"><button class="btn btn-line" onclick="cancelBasicProfile()">ยกเลิก</button><button class="btn btn-primary" onclick="saveBasicProfile()">บันทึกข้อมูล</button></div></div>
+  <div class="form-footer"><span class="small muted">กรอกข้อมูลอย่างน้อย 1 ช่อง สามารถเว้นช่องอื่นได้</span><div class="toolbar"><button class="btn btn-line" onclick="cancelBasicProfile()">ยกเลิก</button><button id="saveBasicProfileButton" class="btn btn-primary" onclick="saveBasicProfile()">บันทึกข้อมูล</button></div></div>
  </div>
 </section>
 <section id="page-survey" class="page hidden"><div class="card form-card"><div class="form-tabs" id="formTabs"></div><div class="form-body" id="formBody"></div><div class="form-footer"><button class="btn btn-line" onclick="prevTab()">← ย้อนกลับ</button><div style="display:flex;gap:8px"><button class="btn btn-line" onclick="saveSurvey(false)">บันทึกร่าง</button><button class="btn btn-primary" id="nextBtn" onclick="nextTab()">ถัดไป →</button></div></div></div></section>
@@ -348,7 +349,7 @@ tbody tr:hover{background:#f2faf6}
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycby8DpQQF8W8WZIVIhW7sUKhb8vuVzJQ-mipvHmW_3CM7FL8MtfmEolUs-VtEcQrB-Y9/exec';
 const API_VERSION = '2.0';
-let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, mapInitialized=false, mapHasFitHouseholds=false, mapZoom=13, householdLeafletMap=null, householdMarkerLayer=null, mapTarget={center:[15.8,102.6],title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
+let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, basicProfileSaving=false, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, mapInitialized=false, mapHasFitHouseholds=false, mapZoom=13, householdLeafletMap=null, householdMarkerLayer=null, mapTarget={center:[15.8,102.6],title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
 const sections=[
  {id:'s1',title:'1. ข้อมูลครัวเรือน',sub:'ประเภทและลักษณะครัวเรือน',html:`
  <h3>ส่วนที่ 1 ประเภทและลักษณะครัวเรือน</h3><p>บันทึกข้อมูลทั่วไปและสภาพเศรษฐกิจของครัวเรือน</p><div class="form-grid">
@@ -486,14 +487,60 @@ function createAnalyticsBar(canvasId,labels,datasets){
 }
 async function loadHouseholds(){try{const r=await api('listHouseholds');if(!r.ok)throw Error(r.error);households=r.items;renderHouseholds();renderMap();}catch(e){toast(e.message)}}
 function renderHouseholds(){const q=(householdSearch?.value||'').toLowerCase();const items=households.filter(x=>(x.householdCode+' '+x.collector).toLowerCase().includes(q));householdRows.innerHTML=items.length?items.map(x=>`<tr><td><b>${esc(x.householdCode)}</b></td><td>${esc(x.collector)}</td><td><span class="status ${x.status==='completed'?'done':''}">${x.status==='completed'?'เสร็จสมบูรณ์':'ร่าง'}</span></td><td>${x.updatedAt?new Date(x.updatedAt).toLocaleDateString('th-TH'):'-'}</td><td><button class="btn btn-soft small" onclick="editSurvey('${x.id}')">เปิด / แก้ไข</button> ${currentUser.role==='admin'?`<button class="btn btn-danger small" onclick="removeHousehold('${x.id}')">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">ไม่พบข้อมูลครัวเรือน</td></tr>';reportSummary.textContent=`พบข้อมูลครัวเรือน ${households.length} รายการ`}
-async function loadBasicProfiles(query=''){try{const r=await api('listBasicProfiles',{query});if(!r.ok)throw Error(r.error);basicProfiles=r.items||[];renderBasicProfiles()}catch(e){toast(e.message)}}
+async function loadBasicProfiles(query=''){
+ const rows=document.getElementById('basicProfileRows'),errorBox=document.getElementById('basicProfileError');
+ rows.innerHTML='<tr><td colspan="7" class="empty">กำลังโหลดข้อมูล...</td></tr>';
+ errorBox.classList.add('hidden');
+ try{
+  const r=await api('listBasicProfiles',{query});
+  if(!r.ok)throw Error(r.error);
+  basicProfiles=r.items||[];
+  renderBasicProfiles();
+ }catch(e){
+  basicProfiles=[];
+  rows.innerHTML='<tr><td colspan="7" class="empty">ไม่สามารถโหลดข้อมูลแบบสำรวจได้</td></tr>';
+  document.getElementById('basicProfileSummary').textContent='โหลดข้อมูลไม่สำเร็จ';
+  const message=String(e&&e.message||'เกิดข้อผิดพลาด');
+  const staleBackend=message.includes('ไม่พบชีต BasicProfiles');
+  errorBox.innerHTML=staleBackend
+   ? '<strong>ระบบเชื่อมต่อกับ API รุ่นเก่า</strong><br>ให้ผู้ดูแลนำ Code.gs รุ่นล่าสุดไปเผยแพร่ใหม่ที่ Apps Script: Deploy → Manage deployments → Edit → New version → Deploy จากนั้นกลับมาที่หน้านี้แล้วกด “ลองอีกครั้ง” ระบบรุ่นใหม่จะสร้างชีตที่ขาดให้อัตโนมัติ โดยไม่ลบข้อมูลหรือบัญชีผู้ใช้ <button class="btn btn-line small" style="margin:10px 0 0" onclick="retryBasicProfiles()">ลองอีกครั้ง</button>'
+   : `${esc(message)} <button class="btn btn-line small" style="margin:10px 0 0" onclick="retryBasicProfiles()">ลองอีกครั้ง</button>`;
+  errorBox.classList.remove('hidden');
+ }
+}
+function retryBasicProfiles(){loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}
 function searchBasicProfiles(){clearTimeout(basicProfileSearchTimer);basicProfileSearchTimer=setTimeout(()=>loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim()),250)}
 function renderBasicProfiles(){const items=basicProfiles;const rows=document.getElementById('basicProfileRows');rows.innerHTML=items.length?items.map(x=>`<tr><td>${esc(x.recordNo)}</td><td>${x.citizenId?esc(x.citizenId):'-'}</td><td><b>${esc(x.fullName||'ไม่ระบุชื่อ')}</b></td><td>${esc(x.age??'-')}</td><td>${esc(x.gender||'-')}</td><td>${esc(x.householdRole||'-')}</td><td><button class="btn btn-soft small" data-profile-id="${esc(x.id)}" onclick="editBasicProfile(this.dataset.profileId)">เปิด / แก้ไข</button> ${currentUser&&currentUser.role==='admin'?`<button class="btn btn-danger small" data-profile-id="${esc(x.id)}" onclick="removeBasicProfile(this.dataset.profileId)">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">ไม่พบข้อมูลแบบสำรวจ</td></tr>';document.getElementById('basicProfileSummary').textContent=`พบ ${items.length} รายการ`}
 function newBasicProfile(){editingBasicProfileId='';document.getElementById('basicProfileFormTitle').textContent='เพิ่มแบบสำรวจข้อมูลพื้นฐาน';document.querySelectorAll('#basicProfileEditor input,#basicProfileEditor select,#basicProfileEditor textarea').forEach(el=>{el.value='';if(el.id==='basicAge')el.readOnly=false});document.getElementById('basicLegacyParentNote').classList.add('hidden');document.getElementById('basicBirthDate').max=new Date().toISOString().slice(0,10);document.getElementById('basicRecordNo').placeholder='กำหนดอัตโนมัติเมื่อบันทึก';document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}
 async function editBasicProfile(id){try{const r=await api('getBasicProfile',{id});if(!r.ok)throw Error(r.error);const x=r.record;editingBasicProfileId=x.id;document.getElementById('basicProfileFormTitle').textContent='แก้ไขแบบสำรวจข้อมูลพื้นฐาน';[['basicRecordNo','recordNo'],['basicCitizenId','citizenId'],['basicFullName','fullName'],['basicBirthDate','birthDate'],['basicAge','age'],['basicGender','gender'],['basicMaritalStatus','maritalStatus'],['basicOccupation','occupation'],['basicHouseholdRole','householdRole'],['basicEducation','education'],['basicFamilyPlanning','familyPlanning'],['basicHealthcareRights','healthcareRights'],['basicConditions','conditions'],['basicFatherCitizenId','fatherCitizenId'],['basicMotherCitizenId','motherCitizenId'],['basicMoveType','moveType'],['basicMoveDate','moveDate']].forEach(([element,key])=>{document.getElementById(element).value=x[key]||''});document.getElementById('basicLegacyParentNote').classList.toggle('hidden',!x.parentCitizenId);updateBasicAge();document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}catch(e){toast(e.message)}}
 function updateBasicAge(){const birthDate=document.getElementById('basicBirthDate').value;const ageInput=document.getElementById('basicAge');if(!birthDate){ageInput.readOnly=false;return}const birth=new Date(birthDate+'T00:00:00');if(Number.isNaN(birth.getTime()))return;const today=new Date();let age=today.getFullYear()-birth.getFullYear();if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;ageInput.value=age;ageInput.readOnly=true}
 function cancelBasicProfile(){document.getElementById('basicProfileEditor').classList.add('hidden');document.getElementById('basicProfilesList').classList.remove('hidden');editingBasicProfileId=''}
-async function saveBasicProfile(){const value=id=>document.getElementById(id).value.trim();const citizenId=value('basicCitizenId'),fatherCitizenId=value('basicFatherCitizenId'),motherCitizenId=value('basicMotherCitizenId');if(citizenId&&!/^\d{13}$/.test(citizenId)){toast('เลขประจำตัวประชาชนต้องเป็นตัวเลข 13 หลัก');return}if(fatherCitizenId&&!/^\d{13}$/.test(fatherCitizenId)){toast('เลขประจำตัวบิดาต้องเป็นตัวเลข 13 หลัก');return}if(motherCitizenId&&!/^\d{13}$/.test(motherCitizenId)){toast('เลขประจำตัวมารดาต้องเป็นตัวเลข 13 หลัก');return}const record={id:editingBasicProfileId,citizenId,fullName:value('basicFullName'),birthDate:value('basicBirthDate'),age:value('basicAge'),gender:value('basicGender'),maritalStatus:value('basicMaritalStatus'),occupation:value('basicOccupation'),householdRole:value('basicHouseholdRole'),education:value('basicEducation'),familyPlanning:value('basicFamilyPlanning'),healthcareRights:value('basicHealthcareRights'),conditions:value('basicConditions'),fatherCitizenId,motherCitizenId,moveType:value('basicMoveType'),moveDate:value('basicMoveDate')};if(!Object.keys(record).some(key=>key!=='id'&&String(record[key]??'').trim()!=='')){toast('กรุณากรอกข้อมูลอย่างน้อย 1 ช่องก่อนบันทึก');return}try{const r=await api('saveBasicProfile',{record});if(!r.ok)throw Error(r.error);toast(r.message||'บันทึกข้อมูลเรียบร้อย');cancelBasicProfile();await loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}catch(e){toast(e.message)}}
+async function saveBasicProfile(){
+ if(basicProfileSaving)return;
+ const value=id=>document.getElementById(id).value.trim();
+ const citizenId=value('basicCitizenId'),fatherCitizenId=value('basicFatherCitizenId'),motherCitizenId=value('basicMotherCitizenId');
+ if(citizenId&&!/^\d{13}$/.test(citizenId)){toast('เลขประจำตัวประชาชนต้องเป็นตัวเลข 13 หลัก');return}
+ if(fatherCitizenId&&!/^\d{13}$/.test(fatherCitizenId)){toast('เลขประจำตัวบิดาต้องเป็นตัวเลข 13 หลัก');return}
+ if(motherCitizenId&&!/^\d{13}$/.test(motherCitizenId)){toast('เลขประจำตัวมารดาต้องเป็นตัวเลข 13 หลัก');return}
+ const record={id:editingBasicProfileId,citizenId,fullName:value('basicFullName'),birthDate:value('basicBirthDate'),age:value('basicAge'),gender:value('basicGender'),maritalStatus:value('basicMaritalStatus'),occupation:value('basicOccupation'),householdRole:value('basicHouseholdRole'),education:value('basicEducation'),familyPlanning:value('basicFamilyPlanning'),healthcareRights:value('basicHealthcareRights'),conditions:value('basicConditions'),fatherCitizenId,motherCitizenId,moveType:value('basicMoveType'),moveDate:value('basicMoveDate')};
+ if(!Object.keys(record).some(key=>key!=='id'&&String(record[key]??'').trim()!=='')){toast('กรุณากรอกข้อมูลอย่างน้อย 1 ช่องก่อนบันทึก');return}
+ const button=document.getElementById('saveBasicProfileButton');
+ basicProfileSaving=true;
+ button.disabled=true;
+ button.textContent='กำลังบันทึก...';
+ try{
+  const r=await api('saveBasicProfile',{record});
+  if(!r.ok)throw Error(r.error);
+  toast(r.message||'บันทึกข้อมูลเรียบร้อย');
+  cancelBasicProfile();
+  await loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim());
+ }catch(e){toast(e.message)}
+ finally{
+  basicProfileSaving=false;
+  button.disabled=false;
+  button.textContent='บันทึกข้อมูล';
+ }
+}
 async function removeBasicProfile(id){const item=basicProfiles.find(x=>String(x.id)===String(id));if(!item||!confirm(`ยืนยันการลบข้อมูลของ ${item.fullName||'รายการนี้'}?`))return;try{const r=await api('deleteBasicProfile',{id});if(!r.ok)throw Error(r.error);toast('ลบข้อมูลเรียบร้อย');await loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}catch(e){toast(e.message)}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));const names={dashboard:'ภาพรวมระบบ',analytics:'Dashboard NCD และพฤติกรรม',households:'ทะเบียนครัวเรือน',basicProfiles:'แบบสำรวจข้อมูลพื้นฐาน',survey:'แบบสำรวจสุขภาพ',map:'แผนที่ครัวเรือน',reports:'รายงานและส่งออก',users:'จัดการผู้ใช้งาน',settings:'ตั้งค่าบัญชี'};pageTitle.textContent=names[p];crumb.textContent=p.toUpperCase();const addButton=document.getElementById('headerAddButton');if(p==='basicProfiles'){addButton.textContent='＋ เพิ่มข้อมูลพื้นฐาน';addButton.onclick=newBasicProfile}else{addButton.textContent='＋ เพิ่มแบบสำรวจ';addButton.onclick=newSurvey}if(p==='users')loadUsers();if(p==='basicProfiles')loadBasicProfiles();if(p==='dashboard'||p==='analytics')loadStats();if(p==='map'){initializeMap();renderMap();if(householdLeafletMap)householdLeafletMap.invalidateSize()}}

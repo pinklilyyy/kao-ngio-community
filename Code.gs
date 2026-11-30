@@ -23,7 +23,7 @@ const TABLES = {
   Users: ['id','username','displayName','role','passwordHash','active','createdAt','updatedAt'],
   Households: ['id','householdCode','collector','status','latitude','longitude','updatedBy','createdAt','updatedAt','payload'],
   Members: ['id','householdId','memberNo','name','payload','updatedAt'],
-  BasicProfiles: ['id','recordNo','citizenId','fullName','birthDate','age','gender','maritalStatus','occupation','householdRole','education','familyPlanning','healthcareRights','conditions','parentCitizenId','moveType','moveDate','createdAt','updatedAt','updatedBy','fatherCitizenId','motherCitizenId'],
+  BasicProfiles: ['id','recordNo','citizenId','fullName','birthDate','age','gender','maritalStatus','occupation','householdRole','education','familyPlanning','healthcareRights','conditions','parentCitizenId','moveType','moveDate','createdAt','updatedAt','updatedBy','fatherCitizenId','motherCitizenId','houseNo','moo'],
   AuditLogs: ['id','actor','role','action','recordType','recordId','timestamp','details']
 };
 
@@ -116,6 +116,9 @@ function ensureBasicProfileSheets_(includeAudit) {
             sh.clear();
             sh.appendRow(headers);
           } else if (name === 'BasicProfiles' &&
+                     current === TABLES.BasicProfiles.slice(0,-4).join('|')) {
+            sh.getRange(1,first.length+1,1,4).setValues([TABLES.BasicProfiles.slice(-4)]);
+          } else if (name === 'BasicProfiles' &&
                      current === TABLES.BasicProfiles.slice(0,-2).join('|')) {
             sh.getRange(1,first.length+1,1,2).setValues([TABLES.BasicProfiles.slice(-2)]);
           } else {
@@ -127,7 +130,7 @@ function ensureBasicProfileSheets_(includeAudit) {
       sh.getRange(1,1,1,headers.length).setFontWeight('bold').setBackground('#172B3A').setFontColor('#FFFFFF');
       if (name === 'BasicProfiles') {
         const dataRows = Math.max(1, sh.getMaxRows() - 1);
-        ['citizenId','birthDate','parentCitizenId','moveDate','fatherCitizenId','motherCitizenId']
+        ['citizenId','birthDate','parentCitizenId','moveDate','fatherCitizenId','motherCitizenId','houseNo','moo']
           .forEach(column => {
             const index = headers.indexOf(column);
             if (index !== -1) sh.getRange(2,index+1,dataRows,1).setNumberFormat('@');
@@ -174,6 +177,9 @@ function setupApp(adminPassword) {
         if (sh.getLastRow() === 1 && first.every(v => !v)) {
           sh.clear(); sh.appendRow(TABLES[name]);
         } else if (name === 'BasicProfiles' &&
+                   first.join('|') === TABLES.BasicProfiles.slice(0,-4).join('|')) {
+          sh.getRange(1,first.length+1,1,4).setValues([TABLES.BasicProfiles.slice(-4)]);
+        } else if (name === 'BasicProfiles' &&
                    first.join('|') === TABLES.BasicProfiles.slice(0,-2).join('|')) {
           sh.getRange(1,first.length+1,1,2).setValues([TABLES.BasicProfiles.slice(-2)]);
         } else if (sh.getLastRow() === 0) sh.appendRow(TABLES[name]);
@@ -183,11 +189,11 @@ function setupApp(adminPassword) {
     sh.getRange(1,1,1,TABLES[name].length).setFontWeight('bold').setBackground('#172B3A').setFontColor('#FFFFFF');
     if (name === 'BasicProfiles') {
       const dataRows = Math.max(1, sh.getMaxRows() - 1);
-      sh.getRange(2,3,dataRows,1).setNumberFormat('@');
-      sh.getRange(2,5,dataRows,1).setNumberFormat('@');
-      sh.getRange(2,15,dataRows,1).setNumberFormat('@');
-      sh.getRange(2,17,dataRows,1).setNumberFormat('@');
-      sh.getRange(2,21,dataRows,2).setNumberFormat('@');
+      ['citizenId','birthDate','parentCitizenId','moveDate','fatherCitizenId','motherCitizenId','houseNo','moo']
+        .forEach(column => {
+          const index = TABLES.BasicProfiles.indexOf(column);
+          if (index !== -1) sh.getRange(2,index+1,dataRows,1).setNumberFormat('@');
+        });
     }
   });
   const users = sheet_('Users');
@@ -326,11 +332,13 @@ function listBasicProfiles_(user, query) {
   const items = rows_('BasicProfiles').filter(x =>
     !q || String(x.recordNo).toLowerCase().includes(q) ||
     String(x.citizenId).toLowerCase().includes(q) ||
-    String(x.fullName).toLowerCase().includes(q)
+    String(x.fullName).toLowerCase().includes(q) ||
+    String(x.houseNo || '').toLowerCase().includes(q) ||
+    String(x.moo || '').toLowerCase().includes(q)
   ).sort((a,b) => Number(a.recordNo) - Number(b.recordNo))
     .map(x => ({
     id:x.id,recordNo:x.recordNo,citizenId:x.citizenId ? '•••••••••' + String(x.citizenId).slice(-4) : '',fullName:x.fullName,
-    age:x.age,gender:x.gender,householdRole:x.householdRole
+    age:x.age,gender:x.gender,householdRole:x.householdRole,houseNo:x.houseNo,moo:x.moo
     }));
   return {ok:true,items:items};
 }
@@ -356,6 +364,8 @@ function ageFromDate_(birthDate) {
 function saveBasicProfile_(user, record) {
   if (!record) throw new Error('ไม่พบข้อมูลแบบสำรวจที่ต้องการบันทึก');
   const citizenId = String(record.citizenId || '').replace(/\s/g,'');
+  const houseNo = String(record.houseNo || '').trim();
+  const moo = String(record.moo || '').trim();
   const fatherCitizenId = String(record.fatherCitizenId || '').replace(/\s/g,'');
   const motherCitizenId = String(record.motherCitizenId || '').replace(/\s/g,'');
   const fullName = String(record.fullName || '').trim();
@@ -373,7 +383,8 @@ function saveBasicProfile_(user, record) {
   const moveType = String(record.moveType || '');
   if (moveType && ['ย้ายเข้า','ย้ายออก','ไม่เกี่ยวข้อง'].indexOf(moveType) === -1) throw new Error('ประเภทการย้ายไม่ถูกต้อง');
   if (String(record.occupation || '').length > 150 || String(record.familyPlanning || '').length > 250 ||
-      String(record.healthcareRights || '').length > 250 || String(record.conditions || '').length > 1000) {
+      String(record.healthcareRights || '').length > 250 || String(record.conditions || '').length > 1000 ||
+      houseNo.length > 100 || moo.length > 50) {
     throw new Error('ข้อมูลบางช่องยาวเกินกำหนด');
   }
   const hasAnyValue = [citizenId,fullName,birthDate,ageValue,record.gender,record.maritalStatus,
@@ -401,6 +412,8 @@ function saveBasicProfile_(user, record) {
       education:String(record.education || '').trim(),familyPlanning:String(record.familyPlanning || '').trim(),
       healthcareRights:String(record.healthcareRights || '').trim(),conditions:String(record.conditions || '').trim(),
       fatherCitizenId:fatherCitizenId,motherCitizenId:motherCitizenId,moveType:moveType,moveDate:moveDate,
+      houseNo:record.houseNo === undefined && old ? String(old.houseNo || '') : houseNo,
+      moo:record.moo === undefined && old ? String(old.moo || '') : moo,
       createdAt:old ? old.createdAt : now,updatedAt:now,updatedBy:user.username
     };
     if (old) updateObject_('BasicProfiles',id,data); else appendObject_('BasicProfiles',data);

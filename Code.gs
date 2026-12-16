@@ -464,7 +464,38 @@ function stats_(user) {
     } catch(e) { skippedSurveyRecords++; }
   });
   const logs=rows_('AuditLogs').slice(-8).reverse().map(x=>({actor:x.actor,action:x.action,recordType:x.recordType,timestamp:x.timestamp}));
-  return {ok:true,version:API_VERSION,stats:{households:hh.length,members:memberCount,completed:completed,draft:draft},analytics:analytics,skippedSurveyRecords:skippedSurveyRecords,recent:logs};
+  const basicProfileSummary=basicProfileSummary_();
+  return {ok:true,version:API_VERSION,stats:{households:hh.length,members:memberCount,completed:completed,draft:draft},analytics:analytics,basicProfileSummary:basicProfileSummary,skippedSurveyRecords:skippedSurveyRecords,recent:logs};
+}
+function basicProfileSummary_() {
+  const summary={available:true,total:0,gender:{male:0,female:0,other:0,unreported:0},age:{under18:0,from18To59:0,from60:0,unreported:0}};
+  const sh=ss_().getSheetByName('BasicProfiles');
+  if (!sh || sh.getLastRow()<2) return summary;
+  const headers=sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0].map(String);
+  const idColumn=headers.indexOf('id')+1,ageColumn=headers.indexOf('age')+1,genderColumn=headers.indexOf('gender')+1;
+  if (!idColumn || !ageColumn || !genderColumn) {
+    summary.available=false;
+    return summary;
+  }
+  const rowCount=sh.getLastRow()-1;
+  const ids=sh.getRange(2,idColumn,rowCount,1).getValues();
+  const ages=sh.getRange(2,ageColumn,rowCount,1).getValues();
+  const genders=sh.getRange(2,genderColumn,rowCount,1).getValues();
+  for (let i=0;i<rowCount;i++) {
+    if (!String(ids[i][0] || '').trim()) continue;
+    summary.total++;
+    const gender=String(genders[i][0] || '').trim();
+    if (gender==='ชาย') summary.gender.male++;
+    else if (gender==='หญิง') summary.gender.female++;
+    else if (gender==='อื่น ๆ') summary.gender.other++;
+    else summary.gender.unreported++;
+    const rawAge=ages[i][0],ageText=String(rawAge === null || rawAge === undefined ? '' : rawAge).trim(),age=Number(ageText);
+    if (!ageText || !Number.isFinite(age) || age<0 || age>130) summary.age.unreported++;
+    else if (age<18) summary.age.under18++;
+    else if (age<60) summary.age.from18To59++;
+    else summary.age.from60++;
+  }
+  return summary;
 }
 function addHealthAnalytics_(analytics, member) {
   if (!member || typeof member !== 'object' || !(Number(member.age) >= 15)) return;

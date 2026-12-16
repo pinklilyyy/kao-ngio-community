@@ -3,6 +3,7 @@
 ## Package
 - `index.html` — standalone responsive KAO NGIO COMMUNITY HEALTH frontend
 - `assets/logo-khao-ngio.jpg` and `assets/hospital-khao-ngio.jpg` — official logo and community health center photo used on the welcome page
+- `assets/hospital-khao-ngio-exterior.png`, `assets/director-sasithon.jpg`, and `assets/community-members.png` — facility, director, and staff-structure images used on the About pages
 - `Code.gs` — Google Apps Script backend
 - `SETUP.md` — setup and deployment instructions
 
@@ -17,7 +18,7 @@
 1. Apps Script → Deploy → New deployment → Web app.
 2. Execute as: **Me**.
 3. Who has access: choose the narrowest option that permits the GitHub Pages frontend to reach the web app. Data actions require an app login; never remove the backend session checks or make the spreadsheet itself public.
-4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. The NCD dashboard requires API `version: "2.0"` from `stats`; no spreadsheet schema change or setup rerun is needed. Basic-profile sheet recovery also requires deploying the updated `Code.gs`.
+4. Deploy and copy the `/exec` URL. For an existing deployment, choose **Edit** and deploy a new version after updating `Code.gs`. The NCD dashboard requires API `version: "2.0"` from `stats`; the overview also receives aggregate age/gender counts from the `BasicProfiles` sheet (only the ID, age, and gender columns are read for that summary). These charts require the latest `Code.gs` deployment but no spreadsheet schema change or setup rerun. Basic-profile sheet recovery also requires deploying the updated `Code.gs`.
 5. Confirm `API_URL` in `index.html` points to this deployment's `/exec` URL. Update it if you created a new Apps Script project or deployment.
 6. Test login and save using a non-sensitive test record first.
 
@@ -39,6 +40,7 @@
 - BasicProfiles: one row per person in the basic-information survey, including household `houseNo` and `moo` stored as text. Use **บันทึกและเพิ่มสมาชิกคนถัดไป** to save each person immediately while carrying the same address into the next member. Citizen IDs, including the separate father and mother IDs, are stored as text to preserve leading zeroes; search results mask the person's ID and full details are loaded only when opening a record. Personal fields are optional, but at least one member field must contain a value to save. Existing `parentCitizenId` data remains untouched until its owner is confirmed.
 - Household map: uses Leaflet with OpenStreetMap tiles, centered on Tambon Kao Ngio, Phon District, Khon Kaen Province. Geocoded households appear as map markers; completed surveys use a house sticker with icons for recorded chronic conditions. Disease categories are returned only for completed records and rendered in the browser. Opening a location in Google Maps sends that household's GPS coordinates to Google.
 - NCD and behavior dashboard: the authenticated `stats` API aggregates saved household survey member entries aged 15 and older. Blank responses are shown separately from “no”; charts are descriptive summaries, not diagnoses. The response includes `version: "2.0"`; the frontend displays analytics only when this version and the analytics data are present.
+- Overview charts: household survey status is summarized from household records, while basic-profile age and gender are aggregated server-side; no names or citizen IDs are included in the chart summary.
 - AuditLogs: login, create, update, delete and password-change events.
 
 ## 6. Important limitations / production hardening

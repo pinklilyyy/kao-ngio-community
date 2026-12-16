@@ -201,15 +201,69 @@ tbody tr:hover{background:#f2faf6}
 .public-page-actions{display:flex;gap:9px;align-items:center}.public-page-actions .btn{white-space:nowrap}
 .public-about-main{display:flex;min-height:calc(100vh - 79px);flex-direction:column;justify-content:center}
 .public-about-main .landing-section{width:100%}
+.about-navigation{display:flex;align-items:center;justify-content:flex-end;gap:0;min-height:54px;padding:0 max(24px,calc((100vw - 1180px)/2));background:#222;color:#fff;box-shadow:0 5px 16px #172b3a20}
+.about-navigation a{display:flex;align-items:center;min-height:54px;padding:0 19px;color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;transition:background .18s ease}
+.about-navigation a:hover,.about-navigation a:focus-visible{background:#ffffff1a;outline:none}
+.about-content{max-width:1180px!important;margin:0 auto!important;padding:42px 30px 60px!important}
+.about-content .landing-section-head{margin-bottom:32px}
+.about-content h3{margin:0 0 16px;color:#194e43;font-size:22px}
+.about-history{padding:25px;border:1px solid #e2eee7;border-radius:19px;background:#fff;box-shadow:0 10px 30px #1a59440b}
+.about-history p{margin:0 0 15px;color:#526c62;line-height:1.9}
+.about-history p:last-child{margin-bottom:0}
+.facility-photo-wrap{margin:0 0 18px;overflow:hidden;border:1px solid #e2eee7;border-radius:18px;background:#edf5f1;box-shadow:0 10px 30px #1a59440b}
+.facility-photo{display:block;width:100%;max-height:430px;object-fit:cover;object-position:center 55%}
+.facility-photo-wrap figcaption{padding:10px 15px;color:#526c62;font-size:12px}
+.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.about-fact{padding:18px;border:1px solid #e2eee7;border-radius:15px;background:#fff}
+.about-fact span{display:block;margin-bottom:5px;color:#71867d;font-size:12px}
+.about-fact strong{color:#285d50;font-size:14px;line-height:1.6}
+.about-note{padding:17px 19px;border:1px solid #eadfcf;border-radius:14px;background:#fff9ef;color:#786344;line-height:1.8}
+.leader-profile{display:flex;align-items:center;gap:26px;padding:24px;border:1px solid #e2eee7;border-radius:19px;background:#fff;box-shadow:0 10px 30px #1a59440b}
+.leader-photo{display:block;width:260px;height:300px;flex:none;border-radius:15px;object-fit:cover;object-position:center 22%}
+.leader-profile h3{margin:0 0 8px;color:#194e43;font-size:21px}
+.leader-profile p{margin:0;color:#526c62;line-height:1.8}
+.community-chart{padding:20px;border:1px solid #e2eee7;border-radius:19px;background:#fff;box-shadow:0 10px 30px #1a59440b}
+.community-chart img{display:block;width:min(100%,760px);height:auto;margin:0 auto;border-radius:12px}
+.contact-card{max-width:680px;padding:26px;border:1px solid #e2eee7;border-radius:19px;background:#fff;box-shadow:0 10px 30px #1a59440b}
+.contact-card h3{margin:0 0 13px;color:#194e43;font-size:20px}
+.contact-card address{color:#526c62;font-style:normal;line-height:1.9}
+.contact-card a{color:#167d76;font-weight:600;text-decoration:none}
+.contact-card a:hover{text-decoration:underline}
+.contact-map{height:380px;margin-top:20px;overflow:hidden;border:1px solid #dcebe6;border-radius:16px;background:#edf5f1}
+.contact-map iframe{display:block;width:100%;height:100%;border:0}
+.schedule-intro{margin:-5px 0 15px;color:#71867d;font-size:13px;line-height:1.8}
+.schedule-table{overflow:hidden;border:1px solid #d5e5dd;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(31,83,75,.07)}
+.schedule-table table{font-size:13px}
+.schedule-table th{color:#fff;text-align:center;background:linear-gradient(120deg,#145b52,#238477);border-bottom:0}
+.schedule-table th,.schedule-table td{padding:13px 15px;vertical-align:top;white-space:normal;line-height:1.7}
+.schedule-table td{border-bottom:1px solid #e5eee9}
+.schedule-table tbody tr:nth-child(even){background:#f4f8f6}
+.schedule-table tbody tr:hover{background:#e8f4ef}
+.schedule-table td:first-child{min-width:120px;color:#245e53;font-weight:600;background:#edf5f1}
+.schedule-table tbody tr:nth-child(even) td:first-child{background:#e6f0eb}
+.schedule-table ul{margin:0;padding-left:19px}
+.schedule-table li+li{margin-top:3px}
+.schedule-footnote{margin:15px 0 0;color:#526c62;font-size:13px;line-height:1.8}
 .public-login-main{display:flex;min-height:calc(100vh - 79px);align-items:center;justify-content:center;padding:30px}
 .public-login-main .login-section{width:min(980px,100%);margin:0}
 @media(max-width:680px){.public-page-header{padding:12px 16px}.public-page-brand img{width:40px;height:40px}.public-page-brand strong{font-size:12px}.public-page-brand small{font-size:10px}.public-page-actions{gap:6px}.public-page-actions .btn{padding:8px 10px;font-size:11px}.public-about-main{min-height:calc(100vh - 65px)}.public-login-main{min-height:calc(100vh - 65px);padding:16px}.public-login-main .login-section{padding:19px}}
+@media(max-width:760px){.about-navigation{justify-content:flex-start;overflow-x:auto;padding:0 10px;scrollbar-width:thin}.about-navigation a{min-height:48px;padding:0 13px;font-size:12px}.about-content{padding:30px 18px 42px!important}.about-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.about-history{padding:19px}.leader-profile{flex-direction:column;align-items:flex-start;padding:19px}.leader-photo{width:min(100%,320px);height:auto;aspect-ratio:517/267;object-position:center 22%}.community-chart{padding:12px}.contact-card{padding:20px}.contact-map{height:300px}.schedule-table{overflow-x:auto}.schedule-table table{min-width:620px}}
+@media(max-width:420px){.about-facts{grid-template-columns:1fr}}
 #appView .sidebar{background:linear-gradient(180deg,#124f4a,#103f3b)}
+#appView .sidebar{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#62c7b1 transparent}
+#appView .sidebar>*{flex-shrink:0}
 #appView .sidebar:before{display:block}
 #appView .side-brand{gap:10px}
 #appView .side-brand .side-logo{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:cover;border:2px solid #fff;border-radius:50%;background:#fff}
 #appView .nav-btn.sheets-link{text-decoration:none}
+.basic-profile-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.basic-profile-chart-panel{min-width:0;padding:15px;border:1px solid #dcebe6;border-radius:15px;background:linear-gradient(145deg,#fff,#f8fcfa)}
+.basic-profile-chart-panel h4{margin:0 0 10px;color:#245e53;font-size:14px}
+.basic-profile-chart-panel .chart-wrap{height:220px}
+.basic-profile-chart-empty{margin:18px 0}
+.leaflet-control-layers{border:1px solid #dcebe6!important;border-radius:10px!important;box-shadow:0 6px 16px #163f3420!important;font-family:'Sarabun',sans-serif}
 @media(max-width:760px){#appView .side-brand{padding-right:1px;padding-left:1px}#appView .side-brand .side-logo{width:48px;height:48px;flex-basis:48px}}
+@media(max-width:760px){.basic-profile-chart-grid{grid-template-columns:1fr}.basic-profile-chart-panel .chart-wrap{height:210px}}
 .check input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:2px 0 0;accent-color:var(--teal)}
 .check span{min-width:0;overflow-wrap:anywhere}
 .pill.is-offline{background:#fff0ee;color:#b2473f}
@@ -246,6 +300,9 @@ tbody tr:hover{background:#f2faf6}
  </div>
  <div id="publicAbout" class="public-page hidden">
   <header class="public-page-header"><a class="public-page-brand" href="#" onclick="showPublicPage('home');return false"><img src="assets/logo-khao-ngio.jpg" alt=""><span><strong>KAO NGIO COMMUNITY HEALTH</strong><small>โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</small></span></a><div class="public-page-actions"><button type="button" class="btn btn-line" onclick="showPublicPage('home')">← หน้าแรก</button><button type="button" class="btn btn-primary" onclick="showPublicPage('staffLogin')">เข้าสู่ระบบเจ้าหน้าที่</button></div></header>
+  <nav class="about-navigation" aria-label="เกี่ยวกับโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว">
+   <a href="#about-history" onclick="showPublicPage('aboutHistory');return false">รู้จัก รพ.สต.</a><a href="#about-leadership" onclick="showPublicPage('aboutLeadership');return false">ผู้บริหาร</a><a href="#work-schedule" onclick="showPublicPage('workSchedule');return false">ตารางปฏิบัติงาน</a><a href="#community-members" onclick="showPublicPage('communityMembers');return false">Community Members</a><a href="#contact-us" onclick="showPublicPage('contactUs');return false">ติดต่อเรา</a>
+  </nav>
   <main class="public-about-main"><section id="about" class="landing-section">
    <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2>ข้อมูลที่ดี ช่วยให้ชุมชนวางแผนได้ดีขึ้น</h2><p>ระบบ KAO NGIO COMMUNITY HEALTH สนับสนุนการทำงานสำรวจและติดตามข้อมูลสำหรับเจ้าหน้าที่ โดยจัดข้อมูลให้อยู่ในรูปแบบที่เข้าถึงและนำไปใช้วางแผนได้สะดวก</p></div>
    <div id="features" class="feature-grid">
@@ -255,6 +312,76 @@ tbody tr:hover{background:#f2faf6}
    </div>
    <div class="community-band"><div><h3>ระบบสำหรับเจ้าหน้าที่ที่ได้รับอนุญาต</h3><p>ข้อมูลสุขภาพเป็นข้อมูลส่วนบุคคล การเข้าใช้งานและข้อมูลแต่ละส่วนควรจำกัดเฉพาะผู้เกี่ยวข้องตามสิทธิ์ที่ได้รับ</p></div><button type="button" class="btn btn-primary" onclick="showPublicPage('staffLogin')">เข้าสู่ระบบเจ้าหน้าที่ →</button></div>
   </section></main>
+ </div>
+ <div id="publicAboutDetails" class="public-page hidden">
+  <header class="public-page-header"><a class="public-page-brand" href="#" onclick="showPublicPage('home');return false"><img src="assets/logo-khao-ngio.jpg" alt=""><span><strong>KAO NGIO COMMUNITY HEALTH</strong><small>โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</small></span></a><div class="public-page-actions"><button type="button" class="btn btn-line" onclick="showPublicPage('about')">← ABOUT THE PLATFORM</button><button type="button" class="btn btn-primary" onclick="showPublicPage('staffLogin')">เข้าสู่ระบบเจ้าหน้าที่</button></div></header>
+  <nav class="about-navigation" aria-label="เกี่ยวกับโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว">
+   <a href="#about-history" onclick="showPublicPage('aboutHistory');return false">รู้จัก รพ.สต.</a><a href="#about-leadership" onclick="showPublicPage('aboutLeadership');return false">ผู้บริหาร</a><a href="#work-schedule" onclick="showPublicPage('workSchedule');return false">ตารางปฏิบัติงาน</a><a href="#community-members" onclick="showPublicPage('communityMembers');return false">Community Members</a><a href="#contact-us" onclick="showPublicPage('contactUs');return false">ติดต่อเรา</a>
+  </nav>
+  <main class="public-about-main">
+   <section id="aboutHistoryDetail" class="landing-section about-content about-detail-view hidden" aria-labelledby="aboutHistoryTitle">
+    <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2 id="aboutHistoryTitle">รู้จัก รพ.สต.เก่างิ้ว</h2><p>ประวัติความเป็นมาและข้อมูลทั่วไปของหน่วยบริการ</p></div>
+    <figure class="facility-photo-wrap"><img class="facility-photo" src="assets/hospital-khao-ngio-exterior.png" alt="อาคารโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"><figcaption>อาคารโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</figcaption></figure>
+    <div class="about-history">
+     <p>เดิมพื้นที่บริเวณนี้เป็นดอนตาปู่ มีลักษณะเป็นป่ารก เมื่อได้รับงบประมาณก่อสร้างสถานีอนามัย ชาวบ้านได้ประชุมหารือเลือกสถานที่ระหว่างบริเวณดอนตาปู่กับที่ดินที่มีผู้บริจาคให้ โดยเลือกบริเวณดอนตาปู่เพราะเป็นพื้นที่สาธารณประโยชน์ อยู่ใกล้ชุมชน เดินทางสะดวก และเหมาะสมต่อการอยู่อาศัยของเจ้าหน้าที่</p>
+     <p>ชาวบ้านร่วมแรงกันขุดสระและก่อสร้างสถานีอนามัยเป็นอาคาร 2 ชั้น ซึ่งแล้วเสร็จในปี พ.ศ. 2530 ต่อมาได้ต่อเติมพื้นที่ชั้นล่างเป็นห้องฉุกเฉินและห้องทำแผล เพื่อให้บริการได้สะดวกขึ้น รวมถึงรองรับผู้สูงอายุ</p>
+     <p>เมื่อจำนวนผู้รับบริการเพิ่มขึ้นและอาคารเดิมมีพื้นที่ไม่เพียงพอ จึงได้รับงบประมาณจากกระทรวงสาธารณสุขเพื่อรื้อถอนและก่อสร้างอาคารใหม่ ปัจจุบันโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้วสังกัดองค์การบริหารส่วนจังหวัด ให้บริการส่งเสริมสุขภาพ ป้องกันโรค รักษาพยาบาลเบื้องต้น และฟื้นฟูสุขภาพแก่ประชาชนในชุมชนอย่างต่อเนื่อง</p>
+    </div>
+    <div class="about-facts" aria-label="ข้อมูลทั่วไปของโรงพยาบาล">
+     <div class="about-fact"><span>สถานที่ตั้ง</span><strong>หมู่ที่ 1 ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</strong></div>
+     <div class="about-fact"><span>ปีที่ก่อตั้ง</span><strong>พ.ศ. 2530</strong></div>
+     <div class="about-fact"><span>พื้นที่</span><strong>1 ไร่ 1 งาน 66.5 ตารางวา</strong></div>
+     <div class="about-fact"><span>สังกัด</span><strong>องค์การบริหารส่วนจังหวัด</strong></div>
+     <div class="about-fact"><span>หมู่บ้านที่รับผิดชอบ</span><strong>11 หมู่บ้าน</strong></div>
+     <div class="about-fact"><span>โรงพยาบาลแม่ข่าย</span><strong>โรงพยาบาลพล ระยะทาง 4 กิโลเมตร</strong></div>
+    </div>
+   </section>
+   <section id="aboutLeadershipDetail" class="landing-section about-content about-detail-view hidden" aria-labelledby="aboutLeadershipTitle">
+    <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2 id="aboutLeadershipTitle">ผู้บริหาร</h2><p>ทำเนียบผู้อำนวยการโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</p></div>
+    <div class="leader-profile"><img class="leader-photo" src="assets/director-sasithon.jpg" alt="นางศศิธร ผลบุญภิรมย์ ผู้อำนวยการโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"><div><h3>ผู้อำนวยการโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</h3><p><strong>นางศศิธร ผลบุญภิรมย์</strong></p></div></div>
+   </section>
+   <section id="contactUsDetail" class="landing-section about-content about-detail-view hidden" aria-labelledby="contactUsTitle">
+    <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2 id="contactUsTitle">ติดต่อเรา</h2><p>ติดต่อโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</p></div>
+    <div class="contact-card"><h3>โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</h3><address>275 ม.1 ตำบลเก่างิ้ว<br>อำเภอพล จังหวัดขอนแก่น 40120<br>โทรศัพท์: <a href="tel:043415921">043415921</a></address></div>
+    <div class="contact-map"><iframe title="แผนที่โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว" src="https://maps.google.com/maps?q=โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว%2C%20275%20หมู่%201%20ตำบลเก่างิ้ว%20อำเภอพล%20จังหวัดขอนแก่น%2040120&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <p class="schedule-footnote"><a href="https://www.google.com/maps/search/?api=1&amp;query=โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว%2C%20275%20หมู่%201%20ตำบลเก่างิ้ว%20อำเภอพล%20จังหวัดขอนแก่น%2040120" target="_blank" rel="noopener">เปิดตำแหน่ง รพ.สต.เก่างิ้วใน Google Maps ↗</a></p>
+   </section>
+   <section id="communityMembersDetail" class="landing-section about-content about-detail-view hidden" aria-labelledby="communityMembersTitle">
+    <div class="landing-section-head"><span class="eyebrow">COMMUNITY MEMBERS</span><h2 id="communityMembersTitle">โครงสร้างและบุคลากร รพ.สต.เก่างิ้ว</h2><p>โครงสร้างและอัตรากำลังบุคลากรโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</p></div>
+    <div class="community-chart"><img src="assets/community-members.png" alt="แผนผังโครงสร้างและบุคลากรของโรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว"></div>
+   </section>
+   <section id="workScheduleDetail" class="landing-section about-content about-detail-view hidden" aria-labelledby="workScheduleTitle">
+    <div class="landing-section-head"><span class="eyebrow">ABOUT THE PLATFORM</span><h2 id="workScheduleTitle">ตารางปฏิบัติงาน</h2><p>วันและเวลาปฏิบัติงาน โรงพยาบาลส่งเสริมสุขภาพตำบลเก่างิ้ว</p></div>
+    <p class="schedule-intro">เวลาปฏิบัติงานประจำวัน: ช่วงเช้า 08.30–12.00 น. และช่วงบ่าย 13.00–16.30 น.</p>
+    <div class="table-wrap schedule-table">
+     <table>
+      <thead><tr><th>วัน</th><th>เวลา 08.30–12.00 น.</th><th>เวลา 13.00–16.30 น.</th></tr></thead>
+      <tbody>
+       <tr><td>วันจันทร์</td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ตรวจมะเร็งปากมดลูก</li></ul></td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ติดตามเยี่ยมบ้าน</li></ul></td></tr>
+       <tr><td>วันอังคาร</td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>คลินิกแพทย์แผนไทย</li></ul></td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ติดตามเยี่ยมบ้าน</li></ul></td></tr>
+       <tr><td>วันพุธ</td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>คลินิกฝากครรภ์</li><li>คลินิกทันตกรรม</li></ul></td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ติดตามเยี่ยมบ้าน</li></ul></td></tr>
+       <tr><td>วันพฤหัสบดี</td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ตรวจมารดาหลังคลอด</li><li>วางแผนครอบครัว</li></ul></td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ติดตามเยี่ยมบ้าน</li></ul></td></tr>
+       <tr><td>วันศุกร์</td><td>ตรวจรักษาโรคทั่วไป</td><td><ul><li>ตรวจรักษาโรคทั่วไป</li><li>ติดตามเยี่ยมบ้าน</li></ul></td></tr>
+      </tbody>
+     </table>
+    </div>
+    <h3 style="margin-top:30px">ตารางให้บริการคลินิกเฉพาะ</h3>
+    <div class="table-wrap schedule-table">
+     <table>
+      <thead><tr><th>คลินิก/บริการ</th><th>วันที่ให้บริการ</th></tr></thead>
+      <tbody>
+       <tr><td>คลินิกสร้างเสริมภูมิคุ้มกันโรค</td><td>วันอังคาร สัปดาห์ที่ 2 ของทุกเดือน</td></tr>
+       <tr><td>คลินิกความดันโลหิตสูง</td><td>วันพุธ สัปดาห์ที่ 2 ของทุกเดือน</td></tr>
+       <tr><td>คลินิกเบาหวาน</td><td>วันพุธ สัปดาห์ที่ 3 ของทุกเดือน</td></tr>
+       <tr><td>คลินิกแพทย์แผนไทย</td><td>ทุกวันอังคาร และวันอาทิตย์ สัปดาห์ที่ 1 และ 3 ของทุกเดือน</td></tr>
+       <tr><td>คลินิกทันตกรรม</td><td>ทุกวันพุธ และวันอาทิตย์ สัปดาห์ที่ 2 และ 4 ของทุกเดือน</td></tr>
+       <tr><td>ตรวจมะเร็งปากมดลูก</td><td>ทุกวันจันทร์</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="schedule-footnote"><strong>นอกเวลาราชการ:</strong> 16.30–18.30 น. · <strong>วันหยุดราชการ:</strong> 08.30–18.30 น. · เปิดบริการทุกวัน ไม่มีวันหยุด<br><strong>กรณีฉุกเฉิน:</strong> โทร. 1669 · ห้องฉุกเฉินโรงพยาบาลพล โทร. 043-415866</p>
+   </section>
+  </main>
  </div>
  <div id="publicStaffLogin" class="public-page hidden">
   <header class="public-page-header"><a class="public-page-brand" href="#" onclick="showPublicPage('home');return false"><img src="assets/logo-khao-ngio.jpg" alt=""><span><strong>KAO NGIO COMMUNITY HEALTH</strong><small>อำเภอพล จังหวัดขอนแก่น</small></span></a><div class="public-page-actions"><button type="button" class="btn btn-line" onclick="showPublicPage('about')">← About the Platform</button></div></header>
@@ -288,7 +415,13 @@ tbody tr:hover{background:#f2faf6}
 <section id="page-dashboard" class="page">
 <div class="hero"><span class="hero-sticker"><span>✦</span> สุขภาพดี เริ่มที่ชุมชน</span><div class="eyebrow">KAO NGIO COMMUNITY HEALTH · OVERVIEW</div><h2>ข้อมูลที่ดี สร้างชุมชนที่สุขภาพดีขึ้น</h2><p>ติดตามสถานการณ์ข้อมูลครัวเรือนและสุขภาพรายบุคคล พร้อมสนับสนุนการทำงานของเจ้าหน้าที่สาธารณสุข</p><button class="btn btn-primary" onclick="newSurvey()">เริ่มบันทึกข้อมูลใหม่ →</button></div>
 <div class="stats"><div class="card stat"><div class="stat-ico"><span>🏠</span></div><div class="stat-content"><span class="stat-label">COMMUNITY</span><strong id="statHouseholds">—</strong><span class="stat-description">ครัวเรือนทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>👨‍👩‍👧</span></div><div class="stat-content"><span class="stat-label">MEMBERS</span><strong id="statMembers">—</strong><span class="stat-description">สมาชิกทั้งหมด</span></div></div><div class="card stat"><div class="stat-ico"><span>✅</span></div><div class="stat-content"><span class="stat-label">COMPLETED</span><strong id="statCompleted">—</strong><span class="stat-description">สำรวจเสร็จสมบูรณ์</span></div></div><div class="card stat"><div class="stat-ico"><span>📋</span></div><div class="stat-content"><span class="stat-label">IN PROGRESS</span><strong id="statDraft">—</strong><span class="stat-description">ร่าง / รอดำเนินการ</span></div></div></div>
-<div class="grid2"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>สถานะการสำรวจ</h3><p>สัดส่วนสถานะข้อมูลครัวเรือน</p></div></div><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div><div class="card"><div class="section-head" style="margin-top:0"><div><h3>กิจกรรมล่าสุด</h3><p>บันทึกการทำงานในระบบ</p></div></div><div id="recentList" class="small muted">กำลังโหลดข้อมูล...</div></div></div>
+<div class="grid2"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>สรุปทะเบียนครัวเรือน</h3><p>จำนวนครัวเรือนตามสถานะการสำรวจ</p></div></div><div class="chart-wrap"><canvas id="statusChart" role="img" aria-label="กราฟสรุปจำนวนครัวเรือนตามสถานะการสำรวจ"></canvas></div></div><div class="card"><div class="section-head" style="margin-top:0"><div><h3>กิจกรรมล่าสุด</h3><p>บันทึกการทำงานในระบบ</p></div></div><div id="recentList" class="small muted">กำลังโหลดข้อมูล...</div></div></div>
+<div class="section-head"><div><h3>สรุปข้อมูลพื้นฐานของสมาชิก</h3><p>ข้อมูลรวมจากทะเบียนแบบสำรวจ ไม่ส่งข้อมูลรายบุคคลมายังหน้า Dashboard</p></div></div>
+<div id="dashboardProfileChartEmpty" class="notice basic-profile-chart-empty" role="status" aria-live="polite">กำลังโหลดข้อมูลสรุป...</div>
+<div id="dashboardProfileCharts" class="basic-profile-chart-grid hidden">
+ <div class="basic-profile-chart-panel"><h4>สมาชิกจำแนกตามเพศ</h4><div class="chart-wrap"><canvas id="dashboardGenderChart" role="img" aria-label="กราฟสรุปจำนวนสมาชิกจำแนกตามเพศ"></canvas></div></div>
+ <div class="basic-profile-chart-panel"><h4>สมาชิกจำแนกตามช่วงอายุ</h4><div class="chart-wrap"><canvas id="dashboardAgeChart" role="img" aria-label="กราฟสรุปจำนวนสมาชิกจำแนกตามช่วงอายุ"></canvas></div></div>
+</div>
 </section>
 <section id="page-analytics" class="page hidden">
  <div class="notice analytics-note">สรุปจากคำตอบสมาชิกอายุ 15 ปีขึ้นไปในแบบสำรวจ เป็นข้อมูลเชิงพรรณนา ไม่ใช่การวินิจฉัยโรค และนับตามรายการที่บันทึก</div>
@@ -308,9 +441,14 @@ tbody tr:hover{background:#f2faf6}
 <section id="page-households" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>ทะเบียนครัวเรือน</h3><p>ค้นหา ตรวจสอบ และจัดการข้อมูลครัวเรือน</p></div><div class="toolbar"><input id="householdSearch" class="search" placeholder="ค้นหารหัสครัวเรือน / ผู้เก็บข้อมูล" oninput="renderHouseholds()"><button class="btn btn-primary" onclick="newSurvey()">＋ เพิ่มข้อมูล</button></div></div><div class="table-wrap"><table><thead><tr><th>รหัสครัวเรือน</th><th>ผู้เก็บข้อมูล</th><th>สถานะ</th><th>อัปเดตล่าสุด</th><th>จัดการ</th></tr></thead><tbody id="householdRows"><tr><td colspan="5" class="empty">กำลังโหลด...</td></tr></tbody></table></div></div></section>
 <section id="page-basicProfiles" class="page hidden">
  <div id="basicProfilesList" class="card">
-  <div class="section-head" style="margin-top:0"><div><h3>แบบสำรวจข้อมูลพื้นฐาน</h3><p>ทะเบียนข้อมูลส่วนบุคคลและข้อมูลครัวเรือน</p></div><div class="toolbar"><input id="basicProfileSearch" class="search" placeholder="ค้นหาลำดับ เลขประจำตัว ชื่อ บ้านเลขที่ หรือหมู่" oninput="searchBasicProfiles()"><button class="btn btn-primary" onclick="newBasicProfile()">＋ เพิ่มข้อมูล</button></div></div>
+  <div class="section-head" style="margin-top:0"><div><h3>แบบสำรวจข้อมูลพื้นฐาน</h3><p>ทะเบียนข้อมูลส่วนบุคคลและข้อมูลครัวเรือน · กราฟสรุปตามผลการค้นหา ไม่แสดงข้อมูลรายบุคคล</p></div><div class="toolbar"><input id="basicProfileSearch" class="search" placeholder="ค้นหาลำดับ เลขประจำตัว ชื่อ บ้านเลขที่ หรือหมู่" oninput="searchBasicProfiles()"><button class="btn btn-primary" onclick="newBasicProfile()">＋ เพิ่มข้อมูล</button></div></div>
   <div class="notice">ข้อมูลเลขประจำตัวและสุขภาพเป็นข้อมูลส่วนบุคคลอ่อนไหว โปรดบันทึกเมื่อได้รับอนุญาต และจำกัดการเข้าถึงเฉพาะผู้เกี่ยวข้อง</div>
   <div id="basicProfileError" class="notice hidden" role="alert"></div>
+  <div id="basicProfileChartEmpty" class="notice basic-profile-chart-empty hidden" role="status" aria-live="polite"></div>
+  <div id="basicProfileCharts" class="basic-profile-chart-grid hidden">
+   <div class="basic-profile-chart-panel"><h4>สมาชิกจำแนกตามเพศ</h4><div class="chart-wrap"><canvas id="basicGenderChart" role="img" aria-label="กราฟสรุปจำนวนสมาชิกจำแนกตามเพศ"></canvas></div></div>
+   <div class="basic-profile-chart-panel"><h4>สมาชิกจำแนกตามช่วงอายุ</h4><div class="chart-wrap"><canvas id="basicAgeChart" role="img" aria-label="กราฟสรุปจำนวนสมาชิกจำแนกตามช่วงอายุ"></canvas></div></div>
+  </div>
   <div class="table-wrap"><table><thead><tr><th>ลำดับ</th><th>เลขประจำตัวประชาชน</th><th>ชื่อ-สกุล</th><th>บ้านเลขที่</th><th>หมู่ที่</th><th>อายุ</th><th>เพศ</th><th>สถานะในบ้าน</th><th>จัดการ</th></tr></thead><tbody id="basicProfileRows"><tr><td colspan="9" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
   <p id="basicProfileSummary" class="muted small"></p>
  </div>
@@ -347,7 +485,7 @@ tbody tr:hover{background:#f2faf6}
  </div>
 </section>
 <section id="page-survey" class="page hidden"><div class="card form-card"><div class="form-tabs" id="formTabs"></div><div class="form-body" id="formBody"></div><div class="form-footer"><button class="btn btn-line" onclick="prevTab()">← ย้อนกลับ</button><div style="display:flex;gap:8px"><button class="btn btn-line" onclick="saveSurvey(false)">บันทึกร่าง</button><button class="btn btn-primary" id="nextBtn" onclick="nextTab()">ถัดไป →</button></div></div></div></section>
-<section id="page-map" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>ตำแหน่งครัวเรือน</h3><p>OpenStreetMap · ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</p></div><button class="btn btn-line" onclick="loadHouseholds()">↻ รีเฟรช</button></div><div id="mapContent" class="map-panel"><div class="map-toolbar"><div><strong id="mapLocationTitle">ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</strong><small id="mapLocationDetail" class="muted">แผนที่พื้นที่ชุมชน</small></div><div class="toolbar"><button class="btn btn-soft" aria-label="ซูมออก" onclick="zoomMap(-1)">−</button><span id="mapZoomLabel" class="small muted">ระดับ 13</span><button class="btn btn-soft" aria-label="ซูมเข้า" onclick="zoomMap(1)">＋</button><button class="btn btn-line" onclick="showCommunityMap()">พื้นที่ชุมชน</button></div></div><div id="householdMap" role="application" aria-label="แผนที่ครัวเรือนตำบลเก่างิ้ว"></div><div class="map-marker-legend"><span>🏠 สำรวจเสร็จแล้ว</span><span>📍 แบบร่าง/ยังไม่เสร็จ</span><span>สัญลักษณ์ด้านบนบ้านแสดงโรคประจำตัวที่บันทึก</span></div></div><div class="notice">ตำแหน่งบ้านและสัญลักษณ์โรคแสดงเฉพาะในระบบสำหรับผู้เข้าสู่ระบบแล้ว ข้อมูลโรคไม่ถูกส่งให้ผู้ให้บริการแผนที่ แต่ผู้ให้บริการอาจได้รับคำขอแผนที่ของบริเวณที่กำลังดู หากเปิด Google Maps จากรายการ ระบบจะส่งพิกัดของบ้านนั้นให้ Google</div><div id="mapList"></div></div></section>
+<section id="page-map" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>ตำแหน่งครัวเรือน</h3><p>เลือกแผนที่ถนนหรือภาพถ่ายดาวเทียม · ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</p></div><button class="btn btn-line" onclick="loadHouseholds()">↻ รีเฟรช</button></div><div id="mapContent" class="map-panel"><div class="map-toolbar"><div><strong id="mapLocationTitle">ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น</strong><small id="mapLocationDetail" class="muted">แผนที่พื้นที่ชุมชน</small></div><div class="toolbar"><button class="btn btn-soft" aria-label="ซูมออก" onclick="zoomMap(-1)">−</button><span id="mapZoomLabel" class="small muted">ระดับ 13</span><button class="btn btn-soft" aria-label="ซูมเข้า" onclick="zoomMap(1)">＋</button><button class="btn btn-line" onclick="showCommunityMap()">พื้นที่ชุมชน</button></div></div><div id="householdMap" role="application" aria-label="แผนที่ครัวเรือนตำบลเก่างิ้ว"></div><div class="map-marker-legend"><span>🏠 สำรวจเสร็จแล้ว</span><span>📍 แบบร่าง/ยังไม่เสร็จ</span><span>สัญลักษณ์ด้านบนบ้านแสดงโรคประจำตัวที่บันทึก</span></div></div><div class="notice">ตำแหน่งบ้านและสัญลักษณ์โรคแสดงเฉพาะในระบบสำหรับผู้เข้าสู่ระบบแล้ว ข้อมูลโรคไม่ถูกส่งให้ผู้ให้บริการแผนที่ แต่ผู้ให้บริการอาจได้รับคำขอแผนที่ของบริเวณที่กำลังดู หากเลือกภาพถ่ายดาวเทียม ระบบจะโหลดแผนที่จาก Esri ส่วนการเปิด Google Maps จากรายการจะส่งพิกัดของบ้านนั้นให้ Google</div><div id="mapList"></div></div></section>
 <section id="page-reports" class="page hidden"><div class="card"><div class="section-head" style="margin-top:0"><div><h3>รายงานและส่งออกข้อมูล</h3><p>ดาวน์โหลดรายการครัวเรือนในรูปแบบ CSV ซึ่งเปิดด้วย Excel ได้</p></div></div><div class="notice">ไฟล์ส่งออกอาจมีข้อมูลสุขภาพส่วนบุคคล ควรจัดเก็บและส่งต่อเฉพาะผู้มีสิทธิ์เข้าถึง</div><button class="btn btn-primary" onclick="exportCSV()">↓ ส่งออกทะเบียนครัวเรือน CSV / Excel</button><div style="margin-top:18px" id="reportSummary" class="muted small"></div></div></section>
 <section id="page-users" class="page hidden"><div class="grid2"><div class="card"><h3 style="margin-top:0">สร้างบัญชีผู้ใช้งาน</h3><div class="field"><label>ชื่อผู้ใช้ (อังกฤษ/ตัวเลข 4–30 ตัว)</label><input id="newUsername"></div><div class="field"><label>ชื่อที่แสดง</label><input id="newDisplay"></div><div class="field"><label>รหัสผ่าน (อย่างน้อย 12 ตัว)</label><input id="newPassword" type="password"></div><div class="field"><label>บทบาท</label><select id="newRole"><option value="staff">เจ้าหน้าที่สำรวจ</option><option value="admin">ผู้ดูแลระบบ</option></select></div><button class="btn btn-primary" onclick="createUser()">สร้างบัญชี</button></div><div class="card"><h3 style="margin-top:0">บัญชีผู้ใช้งาน</h3><div id="usersList" class="small muted">กำลังโหลด...</div></div></div></section>
 <section id="page-settings" class="page hidden"><div class="card" style="max-width:620px"><h3 style="margin-top:0">เปลี่ยนรหัสผ่าน</h3><div class="field"><label>รหัสผ่านปัจจุบัน</label><input type="password" id="currentPassword"></div><div class="field"><label>รหัสผ่านใหม่ (อย่างน้อย 12 ตัว)</label><input type="password" id="newPasswordChange"></div><button class="btn btn-primary" onclick="changePassword()">บันทึกรหัสผ่านใหม่</button><div class="notice">ควรใช้รหัสผ่านที่ไม่ซ้ำกับบริการอื่น และไม่เปิดเผยบัญชีผู้ใช้งานร่วมกัน</div></div></section>
@@ -355,7 +493,7 @@ tbody tr:hover{background:#f2faf6}
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycby8DpQQF8W8WZIVIhW7sUKhb8vuVzJQ-mipvHmW_3CM7FL8MtfmEolUs-VtEcQrB-Y9/exec';
 const API_VERSION = '2.0';
-let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, basicProfileSaving=false, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, mapInitialized=false, mapHasFitHouseholds=false, mapZoom=13, householdLeafletMap=null, householdMarkerLayer=null, mapTarget={center:[15.8,102.6],title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
+let token=sessionStorage.getItem('chi_token')||'', currentUser=null, households=[], basicProfiles=[], editingBasicProfileId='', basicProfileSearchTimer=null, basicProfileSaving=false, survey={}, tabIndex=0, chart=null, analyticsNcdChart=null, analyticsBehaviorChart=null, basicGenderChart=null, basicAgeChart=null, dashboardGenderChart=null, dashboardAgeChart=null, mapInitialized=false, mapHasFitHouseholds=false, mapZoom=13, householdLeafletMap=null, householdMarkerLayer=null, mapTarget={center:[15.8,102.6],title:'ตำบลเก่างิ้ว อำเภอพล จังหวัดขอนแก่น',detail:'แผนที่พื้นที่ชุมชน'};
 const sections=[
  {id:'s1',title:'1. ข้อมูลครัวเรือน',sub:'ประเภทและลักษณะครัวเรือน',html:`
  <h3>ส่วนที่ 1 ประเภทและลักษณะครัวเรือน</h3><p>บันทึกข้อมูลทั่วไปและสภาพเศรษฐกิจของครัวเรือน</p><div class="form-grid">
@@ -428,7 +566,7 @@ function checkField(label,id,opts){return `<div class="field full"><label>${labe
 function setConnectionStatus(connected){const pill=document.getElementById('syncPill');if(!pill)return;pill.textContent=connected?'● เชื่อมต่อระบบ':'● เชื่อมต่อไม่ได้';pill.classList.toggle('is-offline',!connected)}
 async function api(action,data={}){try{if(!API_URL||API_URL.includes('PASTE_'))throw Error('กรุณากำหนด URL ของ Google Apps Script ในไฟล์ HTML ก่อน');const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...data})});if(!res.ok)throw Error(`API ตอบกลับสถานะ ${res.status}`);const result=await res.json();if(!result||typeof result!=='object')throw Error('API ส่งข้อมูลกลับมาไม่ถูกต้อง');setConnectionStatus(true);return result}catch(e){setConnectionStatus(false);throw e}}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
-function showPublicPage(page){const pages={home:'publicHome',about:'publicAbout',staffLogin:'publicStaffLogin'};Object.values(pages).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(pages[page]).classList.remove('hidden');if(page==='staffLogin')document.getElementById('loginError').textContent='';window.scrollTo(0,0)}
+function showPublicPage(page){const pages={home:'publicHome',about:'publicAbout',aboutHistory:'publicAboutDetails',aboutLeadership:'publicAboutDetails',workSchedule:'publicAboutDetails',communityMembers:'publicAboutDetails',contactUs:'publicAboutDetails',staffLogin:'publicStaffLogin'};const details={aboutHistory:'aboutHistoryDetail',aboutLeadership:'aboutLeadershipDetail',workSchedule:'workScheduleDetail',communityMembers:'communityMembersDetail',contactUs:'contactUsDetail'};Object.values(pages).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(pages[page]).classList.remove('hidden');document.querySelectorAll('.about-detail-view').forEach(section=>section.classList.add('hidden'));if(details[page])document.getElementById(details[page]).classList.remove('hidden');if(page==='staffLogin')document.getElementById('loginError').textContent='';window.scrollTo(0,0)}
 async function login(){const b=document.getElementById('loginBtn');b.disabled=true;b.textContent='กำลังตรวจสอบ...';try{const r=await api('login',{username:loginUser.value,password:loginPass.value});if(!r.ok)throw Error(r.error);token=r.token;currentUser=r.user;sessionStorage.setItem('chi_token',token);sessionStorage.setItem('chi_user',JSON.stringify(currentUser));enterApp()}catch(e){loginError.textContent=e.message}finally{b.disabled=false;b.textContent='เข้าสู่ระบบ →'}}
 function enterApp(){loginView.classList.add('hidden');appView.classList.remove('hidden');profileName.textContent=currentUser.displayName;profileRole.textContent=currentUser.role==='admin'?'ADMINISTRATOR':'SURVEY OFFICER';avatar.textContent=(currentUser.displayName||'U').charAt(0).toUpperCase();document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',currentUser.role!=='admin'));loadSpreadsheetLink();refreshAll()}
 async function loadSpreadsheetLink(){const link=document.getElementById('sheetLink');link.classList.add('hidden');if(!currentUser||currentUser.role!=='admin')return;try{const r=await api('spreadsheetUrl');if(!r.ok)throw Error(r.error);link.href=r.url;link.classList.remove('hidden')}catch(e){toast(e.message)}}
@@ -443,11 +581,13 @@ async function loadStats(){
   statCompleted.textContent=r.stats.completed;
   statDraft.textContent=r.stats.draft;
   recentList.innerHTML=r.recent.length?r.recent.map(x=>`<div class="user-row"><span>${x.action} · ${x.recordType}<br><small class="muted">${x.actor}</small></span><small class="muted">${new Date(x.timestamp).toLocaleString('th-TH')}</small></div>`).join(''):'ยังไม่มีกิจกรรม';
+  renderDashboardProfileCharts(r.basicProfileSummary);
   if(chart)chart.destroy();
   chart=new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:['เสร็จสมบูรณ์','รอดำเนินการ'],datasets:[{data:[r.stats.completed,r.stats.draft],backgroundColor:['#218c82','#e6b56f'],borderWidth:0,hoverOffset:5}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},usePointStyle:true,padding:20}}},cutout:'72%'}});
   if(r.version===API_VERSION&&r.analytics)renderHealthAnalytics(r.analytics,r.skippedSurveyRecords||0);
   else clearHealthAnalytics('API เวอร์ชัน 2.0 ยังไม่พร้อม กรุณา deploy Code.gs เวอร์ชัน 2.0');
  }catch(e){
+  renderDashboardProfileCharts(null,`โหลดข้อมูลสรุปกราฟไม่สำเร็จ: ${e.message}`);
   clearHealthAnalytics(e.message);
   if(e.message.includes('เซสชัน'))logout();else toast(e.message);
  }
@@ -497,6 +637,7 @@ async function loadBasicProfiles(query=''){
  const rows=document.getElementById('basicProfileRows'),errorBox=document.getElementById('basicProfileError');
  rows.innerHTML='<tr><td colspan="9" class="empty">กำลังโหลดข้อมูล...</td></tr>';
  errorBox.classList.add('hidden');
+ renderBasicProfileCharts([],'กำลังโหลดข้อมูลแบบสำรวจ...');
  try{
   const r=await api('listBasicProfiles',{query});
   if(!r.ok)throw Error(r.error);
@@ -506,6 +647,7 @@ async function loadBasicProfiles(query=''){
   basicProfiles=[];
   rows.innerHTML='<tr><td colspan="9" class="empty">ไม่สามารถโหลดข้อมูลแบบสำรวจได้</td></tr>';
   document.getElementById('basicProfileSummary').textContent='โหลดข้อมูลไม่สำเร็จ';
+  renderBasicProfileCharts([],'ไม่สามารถแสดงกราฟได้ เนื่องจากโหลดข้อมูลไม่สำเร็จ');
   const message=String(e&&e.message||'เกิดข้อผิดพลาด');
   const staleBackend=message.includes('ไม่พบชีต BasicProfiles');
   errorBox.innerHTML=staleBackend
@@ -516,7 +658,67 @@ async function loadBasicProfiles(query=''){
 }
 function retryBasicProfiles(){loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim())}
 function searchBasicProfiles(){clearTimeout(basicProfileSearchTimer);basicProfileSearchTimer=setTimeout(()=>loadBasicProfiles(document.getElementById('basicProfileSearch').value.trim()),250)}
-function renderBasicProfiles(){const items=basicProfiles;const rows=document.getElementById('basicProfileRows');rows.innerHTML=items.length?items.map(x=>`<tr><td>${esc(x.recordNo)}</td><td>${x.citizenId?esc(x.citizenId):'-'}</td><td><b>${esc(x.fullName||'ไม่ระบุชื่อ')}</b></td><td>${esc(x.houseNo||'-')}</td><td>${esc(x.moo||'-')}</td><td>${esc(x.age??'-')}</td><td>${esc(x.gender||'-')}</td><td>${esc(x.householdRole||'-')}</td><td><button class="btn btn-soft small" data-profile-id="${esc(x.id)}" onclick="editBasicProfile(this.dataset.profileId)">เปิด / แก้ไข</button> ${currentUser&&currentUser.role==='admin'?`<button class="btn btn-danger small" data-profile-id="${esc(x.id)}" onclick="removeBasicProfile(this.dataset.profileId)">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">ไม่พบข้อมูลแบบสำรวจ</td></tr>';document.getElementById('basicProfileSummary').textContent=`พบ ${items.length} รายการ`}
+function summarizeBasicProfileItems(items){
+ const genderLabels=['ชาย','หญิง','อื่น ๆ','ไม่ระบุ'],genderCounts=genderLabels.map(()=>0);
+ const genderIndex=new Map(genderLabels.map((label,index)=>[label,index]));
+ const ageCounts=[0,0,0,0];
+ items.forEach(item=>{
+  const gender=String(item.gender||'').trim(),genderPosition=genderIndex.has(gender)?genderIndex.get(gender):genderIndex.get('ไม่ระบุ');
+  genderCounts[genderPosition]++;
+  const rawAge=item.age,age=Number(rawAge);
+  if(rawAge===null||rawAge===undefined||String(rawAge).trim()===''||!Number.isFinite(age)||age<0||age>130)ageCounts[3]++;
+  else if(age<18)ageCounts[0]++;
+  else if(age<60)ageCounts[1]++;
+  else ageCounts[2]++;
+ });
+ return {gender:genderCounts,age:ageCounts};
+}
+function createBasicProfileCharts(genderCanvasId,ageCanvasId,counts){
+ const genderLabels=['ชาย','หญิง','อื่น ๆ','ไม่ระบุ'],ageLabels=['ต่ำกว่า 18 ปี','18–59 ปี','60 ปีขึ้นไป','ไม่ระบุ'];
+ const genderChart=new Chart(document.getElementById(genderCanvasId),{
+  type:'doughnut',
+  data:{labels:genderLabels,datasets:[{data:counts.gender,backgroundColor:['#258c77','#72bca7','#e8b65c','#dbe7e2'],borderColor:'#fff',borderWidth:3,hoverOffset:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},usePointStyle:true,padding:14}},tooltip:{callbacks:{label:context=>`${context.label}: ${context.raw} คน`}}}}
+ });
+ const ageChart=new Chart(document.getElementById(ageCanvasId),{
+  type:'bar',
+  data:{labels:ageLabels,datasets:[{label:'จำนวนสมาชิก',data:counts.age,backgroundColor:['#66b8a4','#29957e','#167363','#b7c8c0'],borderRadius:7,borderSkipped:false,maxBarThickness:42}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>`${context.raw} คน`}}},scales:{x:{ticks:{font:{family:'Sarabun'}},grid:{display:false}},y:{beginAtZero:true,ticks:{precision:0,font:{family:'Sarabun'}},grid:{color:'#eaf1ee'}}}}
+ });
+ return {gender:genderChart,age:ageChart};
+}
+function renderDashboardProfileCharts(summary,message=''){
+ const grid=document.getElementById('dashboardProfileCharts'),empty=document.getElementById('dashboardProfileChartEmpty');
+ if(dashboardGenderChart){dashboardGenderChart.destroy();dashboardGenderChart=null}
+ if(dashboardAgeChart){dashboardAgeChart.destroy();dashboardAgeChart=null}
+ if(message){grid.classList.add('hidden');empty.textContent=message;empty.classList.remove('hidden');return}
+ if(!summary){grid.classList.add('hidden');empty.textContent='API ยังไม่ส่งข้อมูลสรุปทะเบียนพื้นฐาน โปรด deploy Code.gs รุ่นล่าสุด';empty.classList.remove('hidden');return}
+ if(summary.available===false){grid.classList.add('hidden');empty.textContent='โครงสร้างทะเบียนข้อมูลพื้นฐานไม่พร้อมสำหรับสรุปกราฟ กรุณาให้ผู้ดูแลตรวจสอบชีต';empty.classList.remove('hidden');return}
+ if(!summary.gender||!summary.age){grid.classList.add('hidden');empty.textContent='ข้อมูลสรุปทะเบียนพื้นฐานไม่ครบ กรุณา deploy Code.gs รุ่นล่าสุด';empty.classList.remove('hidden');return}
+ if(!summary.total){grid.classList.add('hidden');empty.textContent='ยังไม่มีข้อมูลทะเบียนพื้นฐานสำหรับสร้างกราฟ';empty.classList.remove('hidden');return}
+ if(typeof Chart==='undefined'){grid.classList.add('hidden');empty.textContent='โหลดเครื่องมือกราฟไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';empty.classList.remove('hidden');return}
+ const count=value=>Number.isFinite(Number(value))&&Number(value)>=0?Number(value):0;
+ const counts={gender:[count(summary.gender.male),count(summary.gender.female),count(summary.gender.other),count(summary.gender.unreported)],age:[count(summary.age.under18),count(summary.age.from18To59),count(summary.age.from60),count(summary.age.unreported)]};
+ empty.classList.add('hidden');grid.classList.remove('hidden');
+ const charts=createBasicProfileCharts('dashboardGenderChart','dashboardAgeChart',counts);
+ dashboardGenderChart=charts.gender;dashboardAgeChart=charts.age;
+}
+function renderBasicProfileCharts(items,message='ยังไม่มีข้อมูลสำหรับสร้างกราฟ'){
+ const grid=document.getElementById('basicProfileCharts'),empty=document.getElementById('basicProfileChartEmpty');
+ if(basicGenderChart){basicGenderChart.destroy();basicGenderChart=null}
+ if(basicAgeChart){basicAgeChart.destroy();basicAgeChart=null}
+ if(!items.length||typeof Chart==='undefined'){
+  grid.classList.add('hidden');
+  empty.textContent=items.length?'โหลดเครื่องมือกราฟไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่':message;
+  empty.classList.remove('hidden');
+  return;
+ }
+ empty.classList.add('hidden');
+ grid.classList.remove('hidden');
+ const charts=createBasicProfileCharts('basicGenderChart','basicAgeChart',summarizeBasicProfileItems(items));
+ basicGenderChart=charts.gender;basicAgeChart=charts.age;
+}
+function renderBasicProfiles(){const items=basicProfiles;const rows=document.getElementById('basicProfileRows');rows.innerHTML=items.length?items.map(x=>`<tr><td>${esc(x.recordNo)}</td><td>${x.citizenId?esc(x.citizenId):'-'}</td><td><b>${esc(x.fullName||'ไม่ระบุชื่อ')}</b></td><td>${esc(x.houseNo||'-')}</td><td>${esc(x.moo||'-')}</td><td>${esc(x.age??'-')}</td><td>${esc(x.gender||'-')}</td><td>${esc(x.householdRole||'-')}</td><td><button class="btn btn-soft small" data-profile-id="${esc(x.id)}" onclick="editBasicProfile(this.dataset.profileId)">เปิด / แก้ไข</button> ${currentUser&&currentUser.role==='admin'?`<button class="btn btn-danger small" data-profile-id="${esc(x.id)}" onclick="removeBasicProfile(this.dataset.profileId)">ลบ</button>`:''}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">ไม่พบข้อมูลแบบสำรวจ</td></tr>';document.getElementById('basicProfileSummary').textContent=`พบ ${items.length} รายการ`;renderBasicProfileCharts(items)}
 function newBasicProfile(){editingBasicProfileId='';document.getElementById('basicProfileFormTitle').textContent='เพิ่มแบบสำรวจข้อมูลพื้นฐาน';document.querySelectorAll('#basicProfileEditor input,#basicProfileEditor select,#basicProfileEditor textarea').forEach(el=>{el.value='';if(el.id==='basicAge')el.readOnly=false});document.getElementById('basicLegacyParentNote').classList.add('hidden');document.getElementById('saveAndAddBasicProfileButton').classList.remove('hidden');document.getElementById('basicBirthDate').max=new Date().toISOString().slice(0,10);document.getElementById('basicRecordNo').placeholder='กำหนดอัตโนมัติเมื่อบันทึก';document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}
 async function editBasicProfile(id){try{const r=await api('getBasicProfile',{id});if(!r.ok)throw Error(r.error);const x=r.record;editingBasicProfileId=x.id;document.getElementById('basicProfileFormTitle').textContent='แก้ไขแบบสำรวจข้อมูลพื้นฐาน';document.getElementById('basicHouseNo').value=x.houseNo||'';document.getElementById('basicMoo').value=x.moo||'';[['basicRecordNo','recordNo'],['basicCitizenId','citizenId'],['basicFullName','fullName'],['basicBirthDate','birthDate'],['basicAge','age'],['basicGender','gender'],['basicMaritalStatus','maritalStatus'],['basicOccupation','occupation'],['basicHouseholdRole','householdRole'],['basicEducation','education'],['basicFamilyPlanning','familyPlanning'],['basicHealthcareRights','healthcareRights'],['basicConditions','conditions'],['basicFatherCitizenId','fatherCitizenId'],['basicMotherCitizenId','motherCitizenId'],['basicMoveType','moveType'],['basicMoveDate','moveDate']].forEach(([element,key])=>{document.getElementById(element).value=x[key]||''});document.getElementById('basicLegacyParentNote').classList.toggle('hidden',!x.parentCitizenId);document.getElementById('saveAndAddBasicProfileButton').classList.remove('hidden');updateBasicAge();document.getElementById('basicProfilesList').classList.add('hidden');document.getElementById('basicProfileEditor').classList.remove('hidden')}catch(e){toast(e.message)}}
 function updateBasicAge(){const birthDate=document.getElementById('basicBirthDate').value;const ageInput=document.getElementById('basicAge');if(!birthDate){ageInput.readOnly=false;return}const birth=new Date(birthDate+'T00:00:00');if(Number.isNaN(birth.getTime()))return;const today=new Date();let age=today.getFullYear()-birth.getFullYear();if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;ageInput.value=age;ageInput.readOnly=true}
@@ -628,7 +830,10 @@ function initializeMap(){
  if(!container)return;
  if(typeof L==='undefined'){container.innerHTML='<div class="empty">โหลดแผนที่ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองรีเฟรช</div>';return}
  householdLeafletMap=L.map(container,{scrollWheelZoom:false}).setView(mapTarget.center,mapZoom);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(householdLeafletMap);
+ const streetLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+ const satelliteLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'});
+ streetLayer.addTo(householdLeafletMap);
+ L.control.layers({'แผนที่ถนน (OpenStreetMap)':streetLayer,'ภาพถ่ายดาวเทียม (Esri)':satelliteLayer},null,{collapsed:true,position:'topright'}).addTo(householdLeafletMap);
  householdMarkerLayer=L.layerGroup().addTo(householdLeafletMap);
  mapInitialized=true;
  updateMapDetails();
